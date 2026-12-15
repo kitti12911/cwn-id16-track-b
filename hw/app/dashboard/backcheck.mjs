@@ -224,9 +224,15 @@ export async function downloadCsv(o, log = console.log) {
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     if (/login|signin|sign-in/i.test(new URL(page.url()).pathname)) throw new Error('not signed in on Vast.ai');
     const re = new RegExp(o.exportText, 'i');
-    const ctl = page.getByRole('button', { name: re }).or(page.getByRole('link', { name: re })).first();
+    // Vast.ai (Dec 2026): 2 "Export All" buttons (charges, invoices); the charges one opens a menu "Export CSV | Export PDF".
+    const charges = page.getByTestId('charges-export-all-button');
+    const ctl = (await charges.count()) ? charges : page.getByRole('button', { name: re }).or(page.getByRole('link', { name: re })).first();
     if (!(await ctl.count())) throw new Error(`no button / link matching /${o.exportText}/ on the Billing page (use --export-text)`);
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), ctl.click()]);
+    const dlP = page.waitForEvent('download', { timeout: 30_000 });
+    await ctl.click();
+    const csvItem = page.getByRole('menuitem', { name: /csv/i });
+    if (await csvItem.first().isVisible({ timeout: 3000 }).catch(() => false)) await csvItem.first().click();
+    const dl = await dlP;
     fs.mkdirSync(path.dirname(o.out), { recursive: true });
     await dl.saveAs(o.out);
     await ctx.close();
