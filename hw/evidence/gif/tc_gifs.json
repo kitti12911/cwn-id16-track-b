@@ -8,7 +8,7 @@
     "maxSec": 20,
     "totalBytes": 94371840
   },
-  "totalGifBytes": 33728936,
+  "totalGifBytes": 34610642,
   "totalOk": true,
   "cases": [
     {
@@ -20,10 +20,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-1.gif",
       "problems": [],
-      "bytes": 370897,
-      "seconds": 4.4,
+      "bytes": 483437,
+      "seconds": 5.4,
       "speed": 1,
-      "sourceSeconds": 4.4,
+      "sourceSeconds": 5.36,
       "colors": 256
     },
     {
@@ -35,10 +35,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-2.gif",
       "problems": [],
-      "bytes": 325588,
-      "seconds": 4,
+      "bytes": 334942,
+      "seconds": 4.1,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 4.08,
       "colors": 256
     },
     {
@@ -50,10 +50,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-3.gif",
       "problems": [],
-      "bytes": 344668,
-      "seconds": 4,
+      "bytes": 391975,
+      "seconds": 4.2,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 4.16,
       "colors": 256
     },
     {
@@ -65,10 +65,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-4.gif",
       "problems": [],
-      "bytes": 306949,
-      "seconds": 4,
+      "bytes": 391933,
+      "seconds": 4.1,
       "speed": 1,
-      "sourceSeconds": 4,
+      "sourceSeconds": 4.12,
       "colors": 256
     },
     {
@@ -80,7 +80,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-5.gif",
       "problems": [],
-      "bytes": 410265,
+      "bytes": 423730,
       "seconds": 5,
       "speed": 1,
       "sourceSeconds": 5.04,
@@ -95,10 +95,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R1-6.gif",
       "problems": [],
-      "bytes": 423889,
-      "seconds": 5,
+      "bytes": 464770,
+      "seconds": 5.1,
       "speed": 1,
-      "sourceSeconds": 5,
+      "sourceSeconds": 5.08,
       "colors": 256
     },
     {
@@ -110,10 +110,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R2-1.gif",
       "problems": [],
-      "bytes": 314431,
-      "seconds": 4,
+      "bytes": 385016,
+      "seconds": 5,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 5,
       "colors": 256
     },
     {
@@ -125,7 +125,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R2-2.gif",
       "problems": [],
-      "bytes": 413872,
+      "bytes": 433256,
       "seconds": 5,
       "speed": 1,
       "sourceSeconds": 5,
@@ -140,10 +140,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R2-3.gif",
       "problems": [],
-      "bytes": 330932,
-      "seconds": 4,
+      "bytes": 345821,
+      "seconds": 4.1,
       "speed": 1,
-      "sourceSeconds": 4,
+      "sourceSeconds": 4.08,
       "colors": 256
     },
     {
@@ -155,10 +155,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R3-1.gif",
       "problems": [],
-      "bytes": 412212,
-      "seconds": 4.1,
+      "bytes": 322356,
+      "seconds": 4,
       "speed": 1,
-      "sourceSeconds": 4.08,
+      "sourceSeconds": 4.04,
       "colors": 256
     },
     {
@@ -170,10 +170,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R3-2.gif",
       "problems": [],
-      "bytes": 331640,
-      "seconds": 4,
+      "bytes": 416588,
+      "seconds": 5.1,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 5.08,
       "colors": 256
     },
     {
@@ -185,10 +185,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R3-3.gif",
       "problems": [],
-      "bytes": 344754,
+      "bytes": 324615,
       "seconds": 4,
       "speed": 1,
-      "sourceSeconds": 4,
+      "sourceSeconds": 4.04,
       "colors": 256
     },
     {
@@ -200,10 +200,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R4-1.gif",
       "problems": [],
-      "bytes": 342144,
+      "bytes": 345221,
       "seconds": 4,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 4,
       "colors": 256
     },
     {
@@ -215,10 +215,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R4-2.gif",
       "problems": [],
-      "bytes": 321218,
-      "seconds": 4,
+      "bytes": 429588,
+      "seconds": 5.1,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 5.12,
       "colors": 256
     },
     {
@@ -230,7 +230,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-R4-3.gif",
       "problems": [],
-      "bytes": 327826,
+      "bytes": 320926,
       "seconds": 4,
       "speed": 1,
       "sourceSeconds": 4.04,
@@ -245,10 +245,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-PRI-1.gif",
       "problems": [],
-      "bytes": 432000,
-      "seconds": 5,
+      "bytes": 325257,
+      "seconds": 4,
       "speed": 1,
-      "sourceSeconds": 5.04,
+      "sourceSeconds": 4.04,
       "colors": 256
     },
     {
@@ -260,10 +260,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-PRI-2.gif",
       "problems": [],
-      "bytes": 333368,
-      "seconds": 4,
+      "bytes": 383704,
+      "seconds": 4.1,
       "speed": 1,
-      "sourceSeconds": 4.04,
+      "sourceSeconds": 4.12,
       "colors": 256
     },
     {
@@ -275,10 +275,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-SUM-1.gif",
       "problems": [],
-      "bytes": 496452,
-      "seconds": 5.1,
+      "bytes": 422636,
+      "seconds": 4.5,
       "speed": 1,
-      "sourceSeconds": 5.12,
+      "sourceSeconds": 4.52,
       "colors": 256
     },
     {
@@ -290,10 +290,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-MOCK-1.gif",
       "problems": [],
-      "bytes": 332606,
-      "seconds": 4,
+      "bytes": 398695,
+      "seconds": 4.1,
       "speed": 1,
-      "sourceSeconds": 3.96,
+      "sourceSeconds": 4.08,
       "colors": 256
     },
     {
@@ -305,10 +305,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-SYS-1.gif",
       "problems": [],
-      "bytes": 1283447,
-      "seconds": 7.7,
+      "bytes": 1176587,
+      "seconds": 7.5,
       "speed": 1,
-      "sourceSeconds": 7.68,
+      "sourceSeconds": 7.48,
       "colors": 256
     },
     {
@@ -320,10 +320,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-AUTH-1.gif",
       "problems": [],
-      "bytes": 797738,
-      "seconds": 9.5,
+      "bytes": 728596,
+      "seconds": 9.4,
       "speed": 1,
-      "sourceSeconds": 9.48,
+      "sourceSeconds": 9.44,
       "colors": 256
     },
     {
@@ -335,7 +335,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-UI-1.gif",
       "problems": [],
-      "bytes": 1560701,
+      "bytes": 1674232,
       "seconds": 5.1,
       "speed": 1,
       "sourceSeconds": 5.12,
@@ -350,10 +350,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G1-1.gif",
       "problems": [],
-      "bytes": 1010019,
-      "seconds": 3.6,
+      "bytes": 1096180,
+      "seconds": 3.7,
       "speed": 1,
-      "sourceSeconds": 3.64,
+      "sourceSeconds": 3.72,
       "colors": 256
     },
     {
@@ -365,7 +365,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G1-2.gif",
       "problems": [],
-      "bytes": 494886,
+      "bytes": 488394,
       "seconds": 4.7,
       "speed": 1,
       "sourceSeconds": 4.72,
@@ -380,7 +380,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G2-1.gif",
       "problems": [],
-      "bytes": 482909,
+      "bytes": 481574,
       "seconds": 3,
       "speed": 1,
       "sourceSeconds": 2.96,
@@ -395,10 +395,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G2-2.gif",
       "problems": [],
-      "bytes": 433091,
+      "bytes": 459316,
       "seconds": 3.4,
       "speed": 1,
-      "sourceSeconds": 3.44,
+      "sourceSeconds": 3.36,
       "colors": 256
     },
     {
@@ -410,10 +410,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G3-1.gif",
       "problems": [],
-      "bytes": 699318,
-      "seconds": 2.5,
+      "bytes": 649333,
+      "seconds": 2.4,
       "speed": 1,
-      "sourceSeconds": 2.48,
+      "sourceSeconds": 2.44,
       "colors": 256
     },
     {
@@ -425,10 +425,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G3-2.gif",
       "problems": [],
-      "bytes": 363286,
-      "seconds": 2.8,
+      "bytes": 373884,
+      "seconds": 2.4,
       "speed": 1,
-      "sourceSeconds": 2.84,
+      "sourceSeconds": 2.4,
       "colors": 256
     },
     {
@@ -440,10 +440,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G4-1.gif",
       "problems": [],
-      "bytes": 1556026,
-      "seconds": 3.9,
+      "bytes": 1547966,
+      "seconds": 3.8,
       "speed": 1,
-      "sourceSeconds": 3.92,
+      "sourceSeconds": 3.84,
       "colors": 256
     },
     {
@@ -455,7 +455,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G4-2.gif",
       "problems": [],
-      "bytes": 1500926,
+      "bytes": 1559420,
       "seconds": 3.7,
       "speed": 1,
       "sourceSeconds": 3.72,
@@ -470,7 +470,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G5-1.gif",
       "problems": [],
-      "bytes": 657012,
+      "bytes": 713967,
       "seconds": 3.5,
       "speed": 1,
       "sourceSeconds": 3.48,
@@ -485,10 +485,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G5-2.gif",
       "problems": [],
-      "bytes": 1853361,
-      "seconds": 6.9,
+      "bytes": 1818270,
+      "seconds": 6.8,
       "speed": 1,
-      "sourceSeconds": 6.88,
+      "sourceSeconds": 6.84,
       "colors": 256
     },
     {
@@ -500,10 +500,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G6-1.gif",
       "problems": [],
-      "bytes": 798516,
-      "seconds": 7.6,
+      "bytes": 779626,
+      "seconds": 7.9,
       "speed": 1,
-      "sourceSeconds": 7.64,
+      "sourceSeconds": 7.88,
       "colors": 256
     },
     {
@@ -515,10 +515,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G6-2.gif",
       "problems": [],
-      "bytes": 706338,
-      "seconds": 4.7,
+      "bytes": 819137,
+      "seconds": 4.8,
       "speed": 1,
-      "sourceSeconds": 4.68,
+      "sourceSeconds": 4.76,
       "colors": 256
     },
     {
@@ -530,10 +530,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G8-1.gif",
       "problems": [],
-      "bytes": 2402125,
+      "bytes": 2425751,
       "seconds": 7,
       "speed": 1,
-      "sourceSeconds": 7.04,
+      "sourceSeconds": 6.96,
       "colors": 256
     },
     {
@@ -545,10 +545,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G8-2.gif",
       "problems": [],
-      "bytes": 523787,
-      "seconds": 3.5,
+      "bytes": 501532,
+      "seconds": 3.4,
       "speed": 1,
-      "sourceSeconds": 3.48,
+      "sourceSeconds": 3.44,
       "colors": 256
     },
     {
@@ -561,10 +561,10 @@
       "videos": 2,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G9-1.gif",
       "problems": [],
-      "bytes": 2673940,
+      "bytes": 2979572,
       "seconds": 10.2,
       "speed": 1,
-      "sourceSeconds": 10.24,
+      "sourceSeconds": 10.16,
       "colors": 256
     },
     {
@@ -576,7 +576,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G9-2.gif",
       "problems": [],
-      "bytes": 516970,
+      "bytes": 486032,
       "seconds": 4.4,
       "speed": 1,
       "sourceSeconds": 4.36,
@@ -591,7 +591,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G10-1.gif",
       "problems": [],
-      "bytes": 496735,
+      "bytes": 474669,
       "seconds": 4.3,
       "speed": 1,
       "sourceSeconds": 4.32,
@@ -606,7 +606,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G10-2.gif",
       "problems": [],
-      "bytes": 510238,
+      "bytes": 492113,
       "seconds": 4.3,
       "speed": 1,
       "sourceSeconds": 4.28,
@@ -621,10 +621,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G10-3.gif",
       "problems": [],
-      "bytes": 545219,
-      "seconds": 4.3,
+      "bytes": 429182,
+      "seconds": 3.7,
       "speed": 1,
-      "sourceSeconds": 4.32,
+      "sourceSeconds": 3.72,
       "colors": 256
     },
     {
@@ -636,7 +636,7 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G11-1.gif",
       "problems": [],
-      "bytes": 422257,
+      "bytes": 462571,
       "seconds": 3.8,
       "speed": 1,
       "sourceSeconds": 3.84,
@@ -651,10 +651,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-G12-1.gif",
       "problems": [],
-      "bytes": 740225,
-      "seconds": 3.7,
+      "bytes": 676914,
+      "seconds": 3.5,
       "speed": 1,
-      "sourceSeconds": 3.68,
+      "sourceSeconds": 3.52,
       "colors": 256
     },
     {
@@ -666,10 +666,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-LB-1.gif",
       "problems": [],
-      "bytes": 1495262,
-      "seconds": 6.5,
+      "bytes": 1488894,
+      "seconds": 6.6,
       "speed": 1,
-      "sourceSeconds": 6.52,
+      "sourceSeconds": 6.6,
       "colors": 256
     },
     {
@@ -681,10 +681,10 @@
       "videos": 1,
       "gif": "/workspace/plans/repo-16b/hw/evidence/gif/TC-FO-1.gif",
       "problems": [],
-      "bytes": 1816610,
-      "seconds": 10,
+      "bytes": 2010181,
+      "seconds": 10.9,
       "speed": 1,
-      "sourceSeconds": 10,
+      "sourceSeconds": 10.88,
       "colors": 256
     },
     {

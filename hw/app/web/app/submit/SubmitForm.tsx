@@ -27,7 +27,7 @@ export function SubmitForm({ kind }: { kind: 'image' | 'text' }) {
       if (!res.ok || !body.ok) {
         const retry = res.headers.get('Retry-After');
         const rule = body.rule ? `[${body.rule}] ` : '';
-        setError(`${rule}${body.error || `ส่งไม่สำเร็จ (HTTP ${res.status})`}${retry ? ` · ลองใหม่ใน ${retry} วินาที` : ''}`);
+        setError(`${rule}${body.error || `ส่งไม่สำเร็จ (HTTP ${res.status})`}${retry && !String(body.error || '').includes('ลองใหม่ใน') ? ` · ลองใหม่ใน ${retry} วินาที` : ''}`);
         return;
       }
       form.reset();

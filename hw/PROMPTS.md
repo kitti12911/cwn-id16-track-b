@@ -12,7 +12,7 @@
 | C1–C5 | Deploy และวัดผล | `TBD (run)` | `TBD (run)` | `results/answers/C-serve.md` |
 | D1–D2 | Charter · Test Plan | Claude Code · `main (Claude Code ในเครื่องผู้สอบ)` | 12 ธ.ค. 2569 (ร่าง) | `results/answers/D-test-docs.md` |
 | D3 | ตรวจไขว้ Test Plan | Codex CLI · `cyolo1` | 15 ธ.ค. 2569 · run `r20261215-164614-pnb` | `results/answers/D3-plan-review.md` |
-| D4–D5 | Playwright · Bug Hunt | `TBD (run)` | `TBD (run)` | `results/answers/D4-tests.md` |
+| D1 · D4–D5 | สำรวจ · Playwright · Bug Hunt | Claude Code CLI · `yolo1` (D1) · `yolo2` (D5) + สคริปต์ (D4) | 15 ธ.ค. 2569 | `results/answers/D4-tests.md` |
 | E1–E3 | ปิดงาน · DELIVERY | `TBD (run)` | `TBD (run)` | `results/answers/E-close.md` |
 
 ---
@@ -85,11 +85,59 @@ TBD (run)
 
 พรอมต์อยู่ใน [test/PLAN-REVIEW.md](test/PLAN-REVIEW.md) (ส่งข้อความเดียวกันทุกตัวอักษร)
 
-## D4–D5 · Playwright และ Bug Hunt
+## D4–D5 · Playwright และ Bug Hunt (รวม D1 สำรวจ)
+
+**D1 · สำรวจตาม Charter** · Claude Code CLI · `yolo1` · Opus 5.5 high · 15 ธ.ค. 2569 · เว็บโหมดจำลองของ `hw/app`
+(สคริปต์เปิดเว็บ + ถือล็อกพอร์ต: `run_d1_16x.sh`) · พรอมต์ (ทุกตัวอักษร):
 
 ```text
-TBD (run)
+D1 exploration for repo-16b (problem 06 StormEye, CWN Final Homework). You are the tester.
+The web runs in mock mode at http://127.0.0.1:3430 (PROBLEM=06, BUG_MODE=0, docker compose project id16b,
+started for you from /workspace/plans/repo-16b/hw/app; logins and the test key are in that app's .env and README).
+Read: /workspace/plans/repo-16b/hw/test/CHARTERS.md, /workspace/plans/repo-16b/hw/test/EXPLORATION.md,
+/workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/app/README.md.
+Do NOT open docs/BUGS-SECRET.md.
+
+Explore with playwright-cli (installed; e.g. playwright-cli -s=x open http://127.0.0.1:3430, snapshot, click,
+fill, upload, eval; open a second session for two-tab checks). Use curl only where a row is about the API.
+Mock filenames drive the mock AI (see TEST-DATA); make test images in /tmp/d1-16b/ (e.g. with python3 + Pillow
+or by copying from /workspace/plans/repo-16b/hw/app/tests/e2e/fixtures-out/ if present).
+For every row of EXPLORATION.md: do exactly the thing in "สิ่งที่ลอง", then fill "ผลที่พบ" (what really
+happened: status, data-* values, HTTP code, numbers) and "ประเด็น" (— if it matches the expected result, else
+the difference in one line). Never change the "ผลที่คาด" column: it was written before. Fill the summary table
+"สรุปสิ่งที่พบ" (one row per finding with id F-1.., charter, what, severity, fix / Test Case to add; if all rows
+match, one row saying so). Replace "TBD (run)" for the date with 15 ธ.ค. 2569. Write in Thai like the file.
+Rules: edit only test/EXPLORATION.md; do not change app code; do not stop or restart containers (stopping
+mock-ai-1 for CH-5 row 2 is allowed: use docker compose -p id16b stop mock-ai-1 / start mock-ai-1 from the app
+folder, and start it again after); close every playwright-cli session at the end; never print secrets.
+At the end print one line: rows filled N/N, mismatches M.
 ```
+
+**D4 · Playwright ทุก Test Case + GIF** · สคริปต์ (ไม่มีพรอมต์ AI ในขั้นนี้ · spec เขียนโดยทีม AI ในบล็อก B05 · B06 ของ
+[plan/blocks.json](plan/blocks.json)): `cd hw/test/e2e && npx playwright test` บน `hw/app` (`BUG_MODE=0`) แล้ว
+`node ../../app/dashboard/tc_gifs.mjs --results ../evidence/results.json --out-dir ../../evidence/gif`
+
+**D5 · Bug Hunt** · Claude Code CLI · `yolo2` · Opus 5.5 high · 15 ธ.ค. 2569 · ชุดทดสอบเดียวกันรันกับเว็บ `BUG_MODE=1`
+(ผลดิบ `test/evidence/bughunt/`) แล้วให้ agent ที่ยังไม่เปิด `BUGS-SECRET.md` สรุป · พรอมต์ (ทุกตัวอักษร):
+
+```text
+D5 bug hunt for repo-16b (problem 06 StormEye, CWN Final Homework). You are the bug hunter.
+The whole Playwright suite (hw/test/e2e, every Test Case of TEST-PLAN 4.1-4.2 except TC-BUG-1 and TC-GPU-1) was
+run against the web with BUG_MODE=1. Results: /workspace/plans/repo-16b/hw/test/evidence/bughunt/results.json
+and run.log in the same folder. The same suite with BUG_MODE=0: /workspace/plans/repo-16b/hw/test/evidence/results.json.
+Do NOT open /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md until sections 1-3 of BUG-HUNT.md are written and
+saved (that is the rule of the step).
+1. Read /workspace/plans/repo-16b/hw/test/BUG-HUNT.md (template), test/TEST-PLAN.md, docs/REQUIREMENTS.md.
+2. From the BUG_MODE=1 results: list every Test Case that failed (and passed with BUG_MODE=0), the rule it
+   tests, expected vs actual (from the error message). Decide which rules are broken -> sections 1-3 (how many
+   caught out of 3, with the Test Case ids). Save the file.
+3. Only then open BUGS-SECRET.md, compare, and fill the rest: each secret bug caught or not; for each one not
+   caught: the cause and the Test Case that should be added. Numbers must match the result files exactly.
+Fill {{HUNTER_ACCOUNT}} with: yolo2 (Claude Code CLI).
+Edit only test/BUG-HUNT.md. Write in Thai like the file. End with one line: caught X/3: <TC ids>.
+```
+
+คำตอบของ agent ทั้ง 2 ขั้น: `results/answers/D4-tests.md` · บรรทัดใน [agent-team/d1d5/ledger.jsonl](agent-team/d1d5/ledger.jsonl)
 
 ## E1–E3 · ปิดงาน
 
