@@ -1,0 +1,6 @@
+# captured_utc: 2026-12-15T19:53:49Z
+# command: vastai show instances
+╭─ Results Summary ──╮
+│ Total: 0 instances │
+╰────────────────────╯
+No instances found.
