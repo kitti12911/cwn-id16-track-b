@@ -15,7 +15,7 @@
 - Serving: ความจุ c1 8 · c2 128 · c3 256 ผู้ใช้พร้อมกัน (SLO p95 TTFT ≤ 2,000 ms · p5 speed ≥
   15.0 token/วินาที · error < 1%) · Failover error ช่วง [40, 90) = 14,438 จาก 19,342 คำขอ → **ไม่ผ่าน** (ดูหัวข้อ 4)
 - ทดสอบ: ผ่าน 47 / 47 Test Case (46 โหมดจำลอง + TC-GPU-1 บน GPU จริง) · Bug Hunt จับได้ 3 / 3
-- ค่าเช่า GPU: `COST_PENDING` USD ([cost.md](results/cost.md))
+- ค่าเช่า GPU: 1.53 USD ([cost.md](results/cost.md))
 - **ข้อสรุป: ส่งมอบได้** ตามหัวข้อ 5 (EC-1 ถึง EC-7 ผ่านทุกข้อ) · มีเรื่องที่ต้องแก้ก่อนใช้จริง 1 เรื่อง: Failover บน GPU (หัวข้อ 4)
 
 ## 2. ตาราง User Story → Requirement → Test Case → ผล
