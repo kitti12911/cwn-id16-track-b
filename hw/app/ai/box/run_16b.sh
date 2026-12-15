@@ -169,9 +169,10 @@ do_setup() {      # phase setup · before the recorder: only what the recorder n
 
 start_recorder() {                      # start_recorder [--instance-id ID] · an old log is kept as recorder.log.<time>
   [ -s "$RECORDER_LOG" ] && mv "$RECORDER_LOG" "$RECORDER_LOG.$(date +%H%M%S)"
-  ( cd "$HOME" && nohup python3 "$RECORDER" --nonce "$NONCE" --examinee "$EXAMINEE" \
-      --repo "$EVIDENCE" --watch "$RESULTS" --phase-file "$HW_HOME/PHASE" "$@" > "$RECORDER_LOG" 2>&1 < /dev/null &
-    echo $! > "$RUN_DIR/recorder.pid" )
+  # exec: the background subshell BECOMES the recorder (right pid in recorder.pid, no inherited pipe), 15 Dec fix
+  ( cd "$HOME" || exit 1; exec nohup python3 "$RECORDER" --nonce "$NONCE" --examinee "$EXAMINEE" \
+      --repo "$EVIDENCE" --watch "$RESULTS" --phase-file "$HW_HOME/PHASE" "$@" > "$RECORDER_LOG" 2>&1 < /dev/null ) &
+  echo $! > "$RUN_DIR/recorder.pid"
   sleep 8
 }
 
@@ -211,8 +212,9 @@ do_recorder() {   # recorder FIRST on the box (brief ขั้นที่ 2), t
   say "heartbeat lines: $(wc -l < "$LIVE/heartbeat.jsonl")"
   # Live Training Dashboard source (stdlib only, read only, 127.0.0.1:9100 through the SSH tunnel)
   if ! curl -sf -o /dev/null --max-time 2 http://127.0.0.1:9100/stats; then
-    ( cd "$APP" && PYTHONPATH="$APP" HIDDEN_DIR="$HIDDEN" nohup python3 -m ai.common.stats_server \
-        > "$LOGD/stats_server.out" 2>&1 < /dev/null & echo $! > "$RUN_DIR/stats_server.pid" )
+    ( cd "$APP" || exit 1; PYTHONPATH="$APP" HIDDEN_DIR="$HIDDEN" exec nohup python3 -m ai.common.stats_server \
+        > "$LOGD/stats_server.out" 2>&1 < /dev/null ) &
+    echo $! > "$RUN_DIR/stats_server.pid"
     sleep 2
   fi
   curl -sf -o /dev/null --max-time 2 http://127.0.0.1:9100/stats && say "stats_server up on 127.0.0.1:9100" \
@@ -254,8 +256,10 @@ import csv, hashlib, sys
 from pathlib import Path
 d, n = Path(sys.argv[1]), int(sys.argv[2])
 rows = list(csv.DictReader(open(d / "manifest.csv")))
-bad = [r["id"] for r in rows if hashlib.sha256((d / r["id"]).read_bytes()).hexdigest() != r["sha256"]] \
-    if all((d / r["id"]).exists() for r in rows) else ["missing files"]
+def f(i):   # manifest ids have no extension; the zip holds <id>.<ext> (15 Dec practice run)
+    m = [x for x in d.iterdir() if x.name == i or x.stem == i]
+    return m[0] if len(m) == 1 else None
+bad = [r["id"] for r in rows if not f(r["id"]) or hashlib.sha256(f(r["id"]).read_bytes()).hexdigest() != r["sha256"]]
 print("hidden_eval:", len(rows), "items, sha256 mismatches:", len(bad))
 sys.exit(0 if len(rows) == n and not bad else 1)
 EOF
