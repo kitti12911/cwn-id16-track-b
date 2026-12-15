@@ -12,7 +12,7 @@
 
 | เรื่อง | ค่า |
 | --- | --- |
-| commit | `{{COMMIT}}` |
+| commit | `3e82ffe` |
 | Test Case ที่รัน | `45` (4.1 ครบ 19 + 4.2 อีก 26 · ไม่รวม TC-BUG-1 และ TC-GPU-1) · เริ่ม 2026-12-15 15:02 UTC · 5.0 นาที · worker เดียว |
 | ผ่าน / ไม่ผ่าน | `42` / `3` (flaky 0 · skipped 0) |
 | ไฟล์ผล | `test/evidence/bughunt/results.json` · `test/evidence/bughunt/run.log` |
