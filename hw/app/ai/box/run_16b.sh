@@ -51,6 +51,11 @@ CL="$APP/ai/serve/track_b/cluster.sh"
 STEPD="$RUN_DIR/steps"; LOGD="$RUN_DIR/logs"; ACKD="$RUN_DIR/ack"
 export MAX_NUM_SEQS="${MAX_NUM_SEQS:-256}"
 GIF_PAUSE_S="${GIF_PAUSE_S:-20}"
+# PRACTICE=1 (dress rehearsal only, never on the real run): recorder --no-push into a local repo, short train
+# (PRACTICE_TRAIN_MIN, default 6), load levels from LEVELS_B (default "1 8 64").
+PRACTICE=${PRACTICE:-0}
+TRAIN_MIN=50; RESERVE_S=120
+if [ "$PRACTICE" = 1 ]; then TRAIN_MIN=${PRACTICE_TRAIN_MIN:-6}; RESERVE_S=60; fi
 mkdir -p "$STEPD" "$LOGD" "$ACKD" "$RESULTS"
 
 # Track B rules (brief 15 Dec): never offline while training; the key file is the only key source.
@@ -152,6 +157,10 @@ do_setup() {      # phase setup · before the recorder: only what the recorder n
   [ -s "$RECORDER" ] || cp "$APP/ref/t0_kit/recorder.py" "$RECORDER"
   [ "$(sha256sum "$RECORDER" | cut -d' ' -f1)" = "$RECORDER_SHA" ] || die "recorder.py sha256 differs from 1.0-rc1: get the teacher's file"
   say "recorder.py sha256 ok (1.0-rc1)"
+  if [ "$PRACTICE" = 1 ] && [ ! -d "$EVIDENCE/.git" ]; then      # local repo only, nothing is pushed
+    mkdir -p "$LIVE" && git -C "$EVIDENCE" init -q -b evidence-live && echo "$STUDENT_TAG" > "$LIVE/TAG"
+    git -C "$EVIDENCE" add -A && git -C "$EVIDENCE" -c user.name=practice -c user.email=practice@local commit -q -m practice
+  fi
   if [ ! -d "$EVIDENCE/.git" ]; then
     [ -n "${EVIDENCE_REPO:-}" ] && [ -n "${GH_EVIDENCE_TOKEN:-}" ] || die "~/evidence missing: export EVIDENCE_REPO=<owner>/<repo> GH_EVIDENCE_TOKEN=... (typed in the shell, not in a file)"
     git clone --branch evidence-live --single-branch \
@@ -171,7 +180,7 @@ start_recorder() {                      # start_recorder [--instance-id ID] · a
   [ -s "$RECORDER_LOG" ] && mv "$RECORDER_LOG" "$RECORDER_LOG.$(date +%H%M%S)"
   # exec: the background subshell BECOMES the recorder (right pid in recorder.pid, no inherited pipe), 15 Dec fix
   ( cd "$HOME" || exit 1; exec nohup python3 "$RECORDER" --nonce "$NONCE" --examinee "$EXAMINEE" \
-      --repo "$EVIDENCE" --watch "$RESULTS" --phase-file "$HW_HOME/PHASE" "$@" > "$RECORDER_LOG" 2>&1 < /dev/null ) &
+      --repo "$EVIDENCE" --watch "$RESULTS" --phase-file "$HW_HOME/PHASE" "$@" $([ "$PRACTICE" = 1 ] && echo --no-push) > "$RECORDER_LOG" 2>&1 < /dev/null ) &
   echo $! > "$RUN_DIR/recorder.pid"
   sleep 8
 }
@@ -300,7 +309,7 @@ do_train() {      # phase train · M2 with decisions/train-settings.md (1 GPU, a
         --rank 16 --alpha 32 --dropout 0.05 \
         --epochs 3 --lr 2e-4 --warmup 25 \
         --micro-batch 8 --grad-accum 2 \
-        --max-minutes 50 --reserve-s 120 --ckpt-every 50 --gen-batch 32 ) 2>&1 | tee "$LOGD/train_lora.out"
+        --max-minutes "$TRAIN_MIN" --reserve-s "$RESERVE_S" --ckpt-every 50 --gen-batch 32 ) 2>&1 | tee "$LOGD/train_lora.out"
     rc=${PIPESTATUS[0]}
     if [ "$rc" != 0 ] && grep -q 'CUDA out of memory\|OutOfMemoryError' "$LOGD/train_lora.out" \
        && [ $(( $(date +%s) - t )) -lt 600 ]; then
@@ -308,7 +317,7 @@ do_train() {      # phase train · M2 with decisions/train-settings.md (1 GPU, a
       ( cd "$APP" && py -u -m ai.box.train_k6 "${K6_ARGS[@]}" -- --problem 06 --method lora --fresh \
           --rank 16 --alpha 32 --dropout 0.05 --epochs 3 --lr 2e-4 --warmup 25 \
           --micro-batch 4 --grad-accum 4 \
-          --max-minutes 50 --reserve-s 120 --ckpt-every 50 --gen-batch 32 ) 2>&1 | tee -a "$LOGD/train_lora.out"
+          --max-minutes "$TRAIN_MIN" --reserve-s "$RESERVE_S" --ckpt-every 50 --gen-batch 32 ) 2>&1 | tee -a "$LOGD/train_lora.out"
       rc=${PIPESTATUS[0]}
     fi
     set -e
@@ -378,10 +387,12 @@ do_serve() {      # phase serve · C1: the web on the Mac sends the first 10 of 
 }
 
 next_level() {                          # next_level <config>: next N to run, or DONE (2 failing in a row / all ran)
-  py - "$1" <<'EOF'
+  PRACTICE=$PRACTICE py - "$1" <<'EOF'
 import json, os, sys
 from ai.loadgen.loadgen import LEVELS
 cfg, levels = sys.argv[1], LEVELS["B"]
+if os.environ.get("PRACTICE") == "1":
+    levels = [int(x) for x in os.environ.get("LEVELS_B", "1 8 64").split()]
 try:
     s = json.load(open(os.path.expanduser("~/hw/results/serving/summary.json"))).get(cfg) or {}
 except FileNotFoundError:
