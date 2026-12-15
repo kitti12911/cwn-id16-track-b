@@ -73,6 +73,16 @@ export function checkState(file, root = repoRoot()) {
 export function pageScript({ css, nonce, needles }, tag) {
   const MONEY = /^\s*-?\s?\$?\s?-?[\d,]+(\.\d+)?\s*$/;
   const keepRowAmounts = () => {
+    // the row of this instance must be readable (start, end, amount): lift a blur that a container got from a
+    // generic rule (16 Dec: the whole "Credit Usage" section was blurred); private items keep their own blur
+    // (rows are not always <tr> / role=row: start from the text node that holds the id or label)
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (!needles.some((n) => n && (t.nodeValue || '').includes(n))) continue;
+      for (let x = t.parentElement; x && x !== document.body; x = x.parentElement) {
+        if ((getComputedStyle(x).filter || '').includes('blur') || x.classList.contains('cwn-blur')) x.setAttribute('data-cwn-keep', '');
+      }
+    }
     for (const e of document.querySelectorAll('.cwn-blur')) {
       const row = e.closest('tr, [role="row"]');
       if (!row || !MONEY.test(e.textContent || '')) continue;

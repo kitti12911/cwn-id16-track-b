@@ -36,8 +36,14 @@ const START = Date.now();
 async function getStats() {
   if (DEMO) return demoStats((Date.now() - START) / 1000);
   if (STATS_FILE) return JSON.parse(fs.readFileSync(STATS_FILE, 'utf8'));
+  if (!SLOW) return fetchStats(3000);
+  if (!lastStats) throw new Error(lastErr || 'no stats yet (slow link: first fetch still running)');
+  return lastStats;
+}
+
+async function fetchStats(ms) {
   const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), 3000);
+  const t = setTimeout(() => ctl.abort(), ms);
   try {
     const r = await fetch(STATS_URL, { signal: ctl.signal, cache: 'no-store' });
     return await r.json();
@@ -45,6 +51,20 @@ async function getStats() {
     clearTimeout(t);
   }
 }
+
+// Slow link (16 Dec, real B box: ~5 KB/s box -> Mac): STATS_TIMEOUT_MS > 3000 switches to a background poller that
+// keeps the last good stats JSON; its own ts_utc ("box time … s ago" on the page) shows how old it is.
+const SLOW = Number(process.env.STATS_TIMEOUT_MS || 0) > 3000;
+let lastStats = null;
+let lastErr = null;
+async function poll() {
+  for (;;) {
+    try { lastStats = await fetchStats(Number(process.env.STATS_TIMEOUT_MS)); lastErr = null; }
+    catch (e) { lastErr = String(e.message || e); }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+}
+if (SLOW && !DEMO && !STATS_FILE) poll();
 
 function vastInfo() {
   try {
