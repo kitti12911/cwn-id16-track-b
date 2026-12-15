@@ -1,0 +1,20 @@
+{
+  "tag": "hw-16b-r4hadj",
+  "t0_utc": "2026-12-15T19:19:56.600Z",
+  "stop_utc": "2026-12-15T19:20:26.627Z",
+  "restart_utc": "2026-12-15T19:22:37.039Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 128,
+  "capacity_c3": 256,
+  "run": 1,
+  "stop_cmd": "bash /root/hw/app/ai/serve/track_b/cluster.sh stop-gpu1",
+  "stop_exit": 0,
+  "stop_output": "stop_utc=2026-12-15T19:20:26.627Z done_utc=2026-12-15T19:20:32.001Z stopped=127.0.0.1:8002",
+  "stop_done_utc": "2026-12-15T19:20:32.001Z",
+  "stop_ok": true,
+  "stop_error": null,
+  "end_utc": "2026-12-15T19:21:27.579Z",
+  "restart_exit": 0
+}

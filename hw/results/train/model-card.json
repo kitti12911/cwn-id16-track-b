@@ -1,0 +1,36 @@
+{
+  "tag": "hw-16b-r4hadj",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 810.4,
+  "best_epoch": 3,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "0f555599b9f87f774541cf536a41755bf6bb4da287b77d81169e448f7576d2ef",
+      "bytes": 64550789
+    }
+  ],
+  "method": "lora",
+  "lora_rank": 16,
+  "adapter_dir": "weights/adapter",
+  "val": [
+    {
+      "epoch": 1,
+      "step": 250,
+      "val_loss": 0.04255705132288914,
+      "val_metric": 0.959
+    },
+    {
+      "epoch": 2,
+      "step": 500,
+      "val_loss": 0.03906114904844153,
+      "val_metric": 0.984
+    },
+    {
+      "epoch": 3,
+      "step": 750,
+      "val_loss": 0.03878886067807952,
+      "val_metric": 0.99
+    }
+  ]
+}
