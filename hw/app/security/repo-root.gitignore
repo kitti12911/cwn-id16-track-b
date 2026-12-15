@@ -1,0 +1,59 @@
+# hw-16b-r4hadj · repo-root .gitignore (SECURITY-CHECK.md). Install: bash hw/app/security/install-root-gitignore.sh <repo>
+# Secrets: only .env.example is committed
+.env
+.env.*
+!**/.env.example
+.hwenv
+**/secret/
+api_key
+api_key.map
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.auth/
+*storage*state*.json
+*storageState*.json
+vast-state*.json
+# Weights: Release hw-final (adapter.tar.gz) only, never in git (brief L621)
+**/weights/
+**/adapter/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+adapter_model.*
+*.tar.gz
+hw-release/
+# Hidden set and datasets: only hw/results/quality/manifest.csv is committed
+hidden_eval*/
+hidden_eval_*.zip
+c1_items/
+**/data/06/
+forbidden/
+# Generated test fixtures and test output
+**/fixtures-out/
+test-results/
+playwright-report/
+blob-report/
+# Logs that are not evidence (run logs, mock logs, raw copies moved out by gz_big)
+hw/app/logs/*
+!hw/app/logs/.gitkeep
+raw_logs*/
+hw-run-copy/
+**/run/logs/
+recorder.log*
+*.out
+npm-debug.log*
+# Build and tool caches
+node_modules/
+.next/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# NOT ignored on purpose: hw/results/serving/{nginx_access.log,nginx_error.log,loadgen_raw.jsonl} (or their .gz and
+# .gz.sha256 when > 50 MB, made on the Mac by ai/report/gz_big.py) are evidence and must be committed.

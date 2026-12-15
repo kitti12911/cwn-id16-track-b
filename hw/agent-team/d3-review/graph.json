@@ -1,0 +1,25 @@
+{
+ "goal": "D3 cross-vendor review of the Test Plans of repo-16a (09 BloodCount) and repo-16b (06 StormEye), written by Claude Code",
+ "nodes": [
+  {
+   "id": "d3_review_16a",
+   "account": "cyolo1",
+   "kind": "review",
+   "difficulty": 4,
+   "timeout": 1800,
+   "cwd": "/workspace/plans/repo-16a",
+   "prompt": "You review a Test Plan written by another AI. Files: hw/test/TEST-PLAN.md, hw/docs/REQUIREMENTS.md,\nhw/docs/TEST-DATA.md, and the problem file 09_bloodcount.md (sections 5 and 9) plus the brief's\nG1-G12 table and V1-V17 table. Problem file: /workspace/plans/cwn-base/app/ref/problems/09_bloodcount.md · brief:\n/workspace/plans/cwn-base/app/ref/brief.md (teacher's README, 15 Dec version). Read only: do not edit any file. Check:\n1. every minimum Test Case of section 9 is present with the exact input and expected status;\n2. every FR and every BR (G1-G12, R1-R4) has at least one Test Case;\n3. every expected result matches the problem file and the brief (boundary values, Retry-After, ok_rate rounding);\n4. exit criteria are numeric and measurable;\n5. steps are runnable in mock mode and each Test Case can produce a GIF of at most 20 s.\nReply as a table: id | severity (high/medium/low) | Test Case or section | problem | fix.\nHigh = a wrong expected result, a missing required Test Case, or a FR/BR with no Test Case.",
+   "expect": "contains:|"
+  },
+  {
+   "id": "d3_review_16b",
+   "account": "cyolo1",
+   "kind": "review",
+   "difficulty": 4,
+   "timeout": 1800,
+   "cwd": "/workspace/plans/repo-16b",
+   "prompt": "You review a Test Plan written by another AI. Files: hw/test/TEST-PLAN.md, hw/docs/REQUIREMENTS.md,\nhw/docs/TEST-DATA.md, and the problem file 06_stormeye.md (sections 5 and 9) plus the brief's\nG1-G12 table and V1-V17 table. Problem file: /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md · brief:\n/workspace/plans/cwn-base/app/ref/brief.md (teacher's README, 15 Dec version). Read only: do not edit any file. Check:\n1. every minimum Test Case of section 9 is present with the exact input and expected status;\n2. every FR and every BR (G1-G12, R1-R4) has at least one Test Case;\n3. every expected result matches the problem file and the brief (boundary values, Retry-After, ok_rate rounding);\n4. exit criteria are numeric and measurable;\n5. steps are runnable in mock mode and each Test Case can produce a GIF of at most 20 s.\nReply as a table: id | severity (high/medium/low) | Test Case or section | problem | fix.\nHigh = a wrong expected result, a missing required Test Case, or a FR/BR with no Test Case.",
+   "expect": "contains:|"
+  }
+ ]
+}

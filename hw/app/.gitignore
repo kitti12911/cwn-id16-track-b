@@ -1,0 +1,57 @@
+# hw/app · nothing secret, heavy or hidden is committed (brief "การหักคะแนน" · NFR-05 · SECURITY-CHECK.md)
+
+# secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+.hwenv
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secret/
+api_key
+api_key.map
+# Playwright storage state (Vast.ai login) belongs outside the repo; these catch a misplaced copy
+.auth/
+*storage-state*.json
+*storageState*.json
+vast-state*.json
+
+# weights and checkpoints (Release hw-final only)
+weights/
+adapter/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.tar.gz
+
+# hidden set and datasets (only manifest.csv goes to hw/results/quality/)
+hidden_eval/
+hidden_eval_*.zip
+*.zip
+work/
+
+# generated test fixtures and test output
+fixtures-out/
+test-results/
+playwright-report/
+.tmp/
+
+# logs (mock NGINX writes app/logs/*.log); committed test fixtures stay
+logs/*
+!logs/.gitkeep
+*.log
+*.log.gz
+!ai/tests/fixtures/**/*.log
+
+# build and tool caches
+node_modules/
+.next/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

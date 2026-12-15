@@ -1,0 +1,2705 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/repo-16b/hw/app/tests/conformance/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/plans/repo-16b/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/repo-16b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/repo-16b/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/repo-16b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/repo-16b/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/repo-16b/hw/test/e2e",
+        "snapshotDir": "/workspace/plans/repo-16b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "extraHTTPHeaders": {
+            "X-Test-Key": "hw-test-key"
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "min.spec.ts",
+      "file": "min.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 p_pct = 39 (ต่ำกว่าเส้น 40) → WARN (จาก R2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "4.3 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:27.643Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "4.3 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-1-p-pct-39-ต่ำกว่าเส้น-40-→-WARN-จาก-R2--chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-879fe2b56ab1bb2c2a5f",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-2 p_pct = 40 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:32.472Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-2-p-pct-40-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-b4d505e8babb09c97ac1",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-3 p_pct = 41 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:36.497Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-3-p-pct-41-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-181e1ace8e5d65cf100a",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-4 p_pct = 69 (ต่ำกว่าเส้น 70) → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:40.522Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-4-p-pct-69-ต่ำกว่าเส้น-70-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-33a90cec0d3d30f55388",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-5 p_pct = 70 → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:44.520Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-5-p-pct-70-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-a951b384171548a6ee27",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-6 p_pct = 71 → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3945,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:48.537Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R1-6-p-pct-71-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-516f9be2c50cd5bc3785",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-1 p_pct = 34 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3984,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:52.497Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R2-1-p-pct-34-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-ffe933716185e90e1fa4",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-2 p_pct = 35 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4019,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:14:56.495Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R2-2-p-pct-35-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-d1247d25466fcaca5ead",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-3 p_pct = 36 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:00.528Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R2-3-p-pct-36-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-c43b8c923529ce55d924",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-1 เมฆ 59 แถวจาก 100 (PNG 100 × 100) → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:04.543Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R3-1-เมฆ-59-แถวจาก-100-PNG-100-×-100-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-110cb533708195e74889",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-2 เมฆ 60 แถว (W × 100 = 60 × P) → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4014,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:08.580Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R3-2-เมฆ-60-แถว-W-×-100-60-×-P-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-a8b8487494e01331b7a7",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-3 เมฆ 61 แถว → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:12.609Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R3-3-เมฆ-61-แถว-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-144700e2cdfd8d13b373",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-1 ด้านสั้น 99 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3961,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:16.599Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R4-1-ด้านสั้น-99-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-822c9b5959bb58acbfde",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-2 ด้านสั้น 100 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:20.574Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R4-2-ด้านสั้น-100-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-5630e686ecc82ed148f8",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-3 ด้านสั้น 101 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:24.604Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-R4-3-ด้านสั้น-101-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-ec5bbebc0405785d25d8",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-PRI-1 p90 (ALERT) + เมฆ 61 แถว → INVALID (G7)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3999,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:28.627Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-PRI-1-p90-ALERT-เมฆ-61-แถว-→-INVALID-G7--chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-022b6ef3a87d881540ff",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-PRI-2 p90 (ALERT) + 99 × 128 → INVALID (G7)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:32.641Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-PRI-2-p90-ALERT-99-×-128-→-INVALID-G7--chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-7da21538cb00957b7fca",
+          "file": "min.spec.ts",
+          "line": 148,
+          "column": 7
+        },
+        {
+          "title": "TC-SUM-1 หน้าสรุปชุดงาน p10 · p45 · p72 · p90 → OK 1 · WARN 1 · ALERT 2 · สรุป p90 → p72 → p45",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:36.694Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-SUM-1-หน้าสรุปชุดงา-4d4e5-RT-2-·-สรุป-p90-→-p72-→-p45-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-004b08bb320d42696376",
+          "file": "min.spec.ts",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "title": "TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบ house.png → OK (ค่าตั้งต้น p10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.9 s recorded (whole test)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:40.741Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.9 s recorded (whole test)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/min-TC-MOCK-1-ชื่อไฟล์ไม่ต-dbe2a-se-png-→-OK-ค่าตั้งต้น-p10--chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a408e55895bdbbf2a8b6-c7b3c46a983664a1f38b",
+          "file": "min.spec.ts",
+          "line": 175,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "rules.spec.ts",
+      "file": "rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SYS-1 health 200 {\"status\":\"ok\"} · build-stamp on every page (tag · mock · commit · UTC)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "health ok after 0.0 s of waiting in this test"
+                },
+                {
+                  "type": "note",
+                  "description": "stamp: hw-16b-r4hadj · mock · dev · 2026-12-15 14:15:51 UTC"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "6.0 s recorded (6.0 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:44.779Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "health ok after 0.0 s of waiting in this test"
+                    },
+                    {
+                      "type": "note",
+                      "description": "stamp: hw-16b-r4hadj · mock · dev · 2026-12-15 14:15:51 UTC"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "6.0 s recorded (6.0 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-SYS-1-health-200--9b37e--tag-·-mock-·-commit-·-UTC--chromium/videos/page@f082c4463449ca8788ddd7b773c133b6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-08f98713faf24df0cded",
+          "file": "rules.spec.ts",
+          "line": 560,
+          "column": 5
+        },
+        {
+          "title": "TC-AUTH-1 4 accounts sign in · staff1 + wrong-pass → login-error, no session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "7.5 s recorded (7.5 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8175,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:15:52.473Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "7.5 s recorded (7.5 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-AUTH-1-4-accounts-41c5e-ss-→-login-error-no-session-chromium/videos/page@d8b13782b3b8a33b068a1ad206ad8985.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-39b709075766080c2979",
+          "file": "rules.spec.ts",
+          "line": 598,
+          "column": 5
+        },
+        {
+          "title": "TC-UI-1 300 result-rows on one page, newest batch on top · report-date = today Asia/Bangkok",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "3.1 s recorded (3.1 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:00.660Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "3.1 s recorded (3.1 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-UI-1-300-result-r-53e58-ort-date-today-Asia-Bangkok-chromium/videos/page@fb8709d78940a7e6ce79d67c5d3ab303.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-8a2c0d26f79c4268f4f8",
+          "file": "rules.spec.ts",
+          "line": 624,
+          "column": 5
+        },
+        {
+          "title": "TC-G1-1 normal batch of 30 accepted · 30 rows final ≤ 60 s",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "30 items final after 2.6 s"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "2.6 s recorded (2.6 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4162,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:16.274Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "30 items final after 2.6 s"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "2.6 s recorded (2.6 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G1-1-normal-batch-084c8-pted-·-30-rows-final-≤-60-s-chromium/videos/page@adccd03cff7f48be85a794a15dbbe437.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4c15209c5a9b98c85e0f",
+          "file": "rules.spec.ts",
+          "line": 641,
+          "column": 5
+        },
+        {
+          "title": "TC-G1-2 batch of 31 and batch of 0 rejected · submit-error · 0 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.7 s recorded (2.7 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4241,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:20.451Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.7 s recorded (2.7 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G1-2-batch-of-31--d7709-ted-·-submit-error-·-0-rows-chromium/videos/page@125d560b033bc1505cfdb69d47da603a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-62b7514ecce18bdf9888",
+          "file": "rules.spec.ts",
+          "line": 654,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-1 image of exactly 5 MB (5,242,880 bytes) accepted → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "1.8 s recorded (1.8 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:24.704Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "1.8 s recorded (1.8 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G2-1-image-of-exa-08e11-242-880-bytes-accepted-→-OK-chromium/videos/page@14317374f01b31bea7a818faf2e2b917.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-affaec5a238fd745e91e",
+          "file": "rules.spec.ts",
+          "line": 668,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-2 5 MB + 1 byte · non-image → whole batch rejected · 0 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.3 s recorded (2.3 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3828,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:28.113Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.3 s recorded (2.3 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G2-2-5-MB-1-byte--d9938-ole-batch-rejected-·-0-rows-chromium/videos/page@4bb1c05058959278fa85199b957977d8.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-8a4f87828b709c7b672e",
+          "file": "rules.spec.ts",
+          "line": 678,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-1 urgent batch of 5 accepted · every row data-urgent=\"true\"",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "1.4 s recorded (1.4 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2902,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:31.955Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "1.4 s recorded (1.4 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G3-1-urgent-batch-d7ed3-every-row-data-urgent-true--chromium/videos/page@9875b202e550e62e3cf6e7bab7f83bfa.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-b054cd27d7c2c94c837f",
+          "file": "rules.spec.ts",
+          "line": 694,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-2 urgent batch of 6 rejected · submit-error · 0 rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "1.4 s recorded (1.4 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:34.868Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "1.4 s recorded (1.4 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G3-2-urgent-batch-07066-ted-·-submit-error-·-0-rows-chromium/videos/page@930a5d1a95dbd8d00ad3b231742d188e.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-7477c2350fd5f0326ebb",
+          "file": "rules.spec.ts",
+          "line": 703,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-1 urgent 4 : normal 1 by data-seq (paused → normal 10 → urgent 5 → urgent 5 → resume)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "pick order: UUUUNUUUUNUUNNNNNNNN"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "1.9 s recorded (1.9 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:37.886Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "pick order: UUUUNUUUUNUUNNNNNNNN"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "1.9 s recorded (1.9 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G4-1-urgent-4-nor-77479-gent-5-→-urgent-5-→-resume--chromium/videos/page@84d7381839fe425d4542d3cd7c3d1e7c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-a1a18077b1e8084fbe48",
+          "file": "rules.spec.ts",
+          "line": 712,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-2 no normal waiting → urgent may run on: data-seq 1–10 all urgent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "1.7 s recorded (1.7 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:43.597Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "1.7 s recorded (1.7 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G4-2-no-normal-wa-20a77-on-data-seq-1–10-all-urgent-chromium/videos/page@ba8bb23b981fdad23062f03222a936f2.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-010092fbf763ace5f593",
+          "file": "rules.spec.ts",
+          "line": 758,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-1 fail2 → OK after 3 attempts · ok → 1 attempt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.4 s recorded (2.4 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3963,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:49.103Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.4 s recorded (2.4 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G5-1-fail2-→-OK-after-3-attempts-·-ok-→-1-attempt-chromium/videos/page@d2297ccce101095d24714d34397e6473.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-b9cac35dbe17c898e7b2",
+          "file": "rules.spec.ts",
+          "line": 779,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-2 poison → ERROR after 3 attempts · rest of the batch done · resubmit is a new item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "5.7 s recorded (5.7 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:16:53.078Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "5.7 s recorded (5.7 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G5-2-poison-→-ERR-f4891-ne-·-resubmit-is-a-new-item-chromium/videos/page@b90fdc19628e8b532e0e6813cbe865fa.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-b3e8cc424badcd543305",
+          "file": "rules.spec.ts",
+          "line": 793,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-1 queue cap: P + n = 199 and 200 accepted · 201 → 429 Retry-After 60 · telemetry-pending 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "5.8 s recorded (5.8 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7975,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:00.335Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "5.8 s recorded (5.8 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G6-1-queue-cap-P--0d80b--60-·-telemetry-pending-200-chromium/videos/page@3e7734a63e717d19c1a23e54969e248e.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-d48af28e21924532a79e",
+          "file": "rules.spec.ts",
+          "line": 817,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-2 normal queue full: urgent 5 still accepted · normal 9 via API → 429 Retry-After 120",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "API answer: HTTP 429 Retry-After 120"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "2.7 s recorded (2.7 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:08.322Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "API answer: HTTP 429 Retry-After 120"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "2.7 s recorded (2.7 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G6-2-normal-queue-29924-a-API-→-429-Retry-After-120-chromium/videos/page@fa3ef348982b2753b9616400fa7c7d47.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-2e38cf907d05ff75bd71",
+          "file": "rules.spec.ts",
+          "line": 847,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-1 override reason 9 → override-error · 10 · 11 → OK · data-original-status WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "5.8 s recorded (5.8 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:14.067Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "5.8 s recorded (5.8 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G8-1-override-rea-e3a2e-·-data-original-status-WARN-chromium/videos/page@3e19d731faab5fcce8e1d361157127ec.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-ba8ca13b4565c5cb23e3",
+          "file": "rules.spec.ts",
+          "line": 881,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-2 staff1: no override-open on /results · POST /api/override → 403",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "1.6 s recorded (1.6 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:22.407Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "1.6 s recorded (1.6 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G8-2-staff1-no-ov-2902e-s-·-POST-api-override-→-403-chromium/videos/page@d4a33bf51fb3b1ee9ac2fd2037b6702c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-0091bcc910ffc46ee7cd",
+          "file": "rules.spec.ts",
+          "line": 901,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-1 ok_rate ignores INVALID / ERROR · NA · follows override (40.0 red → 60.0 none)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "4.4 s recorded (4.4 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:26.513Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "4.4 s recorded (4.4 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G9-1-ok-rate-igno-491ae-rride-40-0-red-→-60-0-none--chromium/videos/page@6617c09b8678b77127df602d8dfaff11.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-24c31a9a6dae75a1c9f6",
+          "file": "rules.spec.ts",
+          "line": 918,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-2 half-up at the midpoint: 197 OK + 203 WARN → 49.3 (not 49.2) red",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.3 s recorded (2.3 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17717,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:35.593Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.3 s recorded (2.3 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G9-2-half-up-at-t-0df28-03-WARN-→-49-3-not-49-2-red-chromium/videos/page@911d343a90e9d7b5396f193e03b8ce54.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-aafb2c70f646cf074f48",
+          "file": "rules.spec.ts",
+          "line": 940,
+          "column": 5
+        },
+        {
+          "title": "TC-G10-1 red below 50.0: 167 OK + 168 WARN → 49.9 red",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.3 s recorded (2.3 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14935,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:17:53.321Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.3 s recorded (2.3 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G10-1-red-below-50-0-167-OK-168-WARN-→-49-9-red-chromium/videos/page@0523e8404331b0c194c29233057c86bb.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-33d01c9536466ca410bb",
+          "file": "rules.spec.ts",
+          "line": 959,
+          "column": 7
+        },
+        {
+          "title": "TC-G10-2 red below 50.0: 1 OK + 1 WARN → 50.0 none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.3 s recorded (2.3 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:08.269Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.3 s recorded (2.3 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G10-2-red-below-50-0-1-OK-1-WARN-→-50-0-none-chromium/videos/page@48e9c05c1f66f572579c482a503430a8.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-6299a37d7e891178daa2",
+          "file": "rules.spec.ts",
+          "line": 959,
+          "column": 7
+        },
+        {
+          "title": "TC-G10-3 red below 50.0: 168 OK + 167 WARN → 50.1 none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.3 s recorded (2.3 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14877,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:14.100Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.3 s recorded (2.3 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G10-3-red-below-50-0-168-OK-167-WARN-→-50-1-none-chromium/videos/page@2745c7d8751a9a67dadbb20c8ad3159a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-9834671f1f5118fb0937",
+          "file": "rules.spec.ts",
+          "line": 959,
+          "column": 7
+        },
+        {
+          "title": "TC-G11-1 CSV header and every cell = report-row (data of TC-G9-1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "CSV:\ndate,unit,total,ok,warn,alert,invalid,error,ok_rate\n2026-12-15,U1,8,2,3,0,2,1,40.0\n2026-12-15,U2,2,0,0,0,1,1,NA"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "1.8 s recorded (1.8 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6380,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:28.989Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "CSV:\ndate,unit,total,ok,warn,alert,invalid,error,ok_rate\n2026-12-15,U1,8,2,3,0,2,1,40.0\n2026-12-15,U2,2,0,0,0,1,1,NA"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "1.8 s recorded (1.8 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G11-1-CSV-header--c63bb-report-row-data-of-TC-G9-1--chromium/videos/page@b21720f16efb430cdfe8a93ee049f24b.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-b984c7d6c92f77445457",
+          "file": "rules.spec.ts",
+          "line": 977,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-1 3 roles: staff2 cannot see U1 · staff1 no /telemetry · admin1 no submit / override / report · reviewer1 sees 2 units",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "gif-window",
+                  "description": "2.5 s recorded (2.5 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5927,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:35.381Z",
+                  "annotations": [
+                    {
+                      "type": "gif-window",
+                      "description": "2.5 s recorded (2.5 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-G12-1-3-roles-sta-5229f-rt-·-reviewer1-sees-2-units-chromium/videos/page@4b649b31c8628152d1be96bc05c724bb.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-f95f2b687a45f6808527",
+          "file": "rules.spec.ts",
+          "line": 998,
+          "column": 5
+        },
+        {
+          "title": "TC-LB-1 30 items → 2 upstream-rows data-count > 0 · nginx_access.log: 2 upstreams · last field STUDENT_TAG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "telemetry: 172.18.0.3:8001=15/up 172.18.0.4:8002=15/up"
+                },
+                {
+                  "type": "note",
+                  "description": "upstreams in nginx_access.log: 172.18.0.4:8002 172.18.0.3:8001"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "4.6 s recorded (4.6 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:41.320Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "telemetry: 172.18.0.3:8001=15/up 172.18.0.4:8002=15/up"
+                    },
+                    {
+                      "type": "note",
+                      "description": "upstreams in nginx_access.log: 172.18.0.4:8002 172.18.0.3:8001"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "4.6 s recorded (4.6 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-LB-1-30-items-→-2-ebdcf-ms-·-last-field-STUDENT-TAG-chromium/videos/page@8a8f57ee1709daaf085ff06dfc86bfa6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-4d2fde0e1b770ea8d5e6",
+          "file": "rules.spec.ts",
+          "line": 1046,
+          "column": 5
+        },
+        {
+          "title": "TC-FO-1 failover (mock): compose stop mock-ai-1 → 20 + 1 items none ERROR · mock-ai-1 down · other up",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "extra item sent 31.5 s after the stop"
+                },
+                {
+                  "type": "note",
+                  "description": "telemetry: 172.18.0.3:8001=21/up 172.18.0.4:8002=0/down"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "8.8 s recorded (8.8 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:18:48.521Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "extra item sent 31.5 s after the stop"
+                    },
+                    {
+                      "type": "note",
+                      "description": "telemetry: 172.18.0.3:8001=21/up 172.18.0.4:8002=0/down"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "8.8 s recorded (8.8 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-FO-1-failover-moc-60308-·-mock-ai-1-down-·-other-up-chromium/videos/page@db173e7c9b8dc7d437a464f0171affe0.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-7489165dfcf04b99651b",
+          "file": "rules.spec.ts",
+          "line": 1073,
+          "column": 5
+        },
+        {
+          "title": "TC-BUG-1 BUG_MODE=1 → the D4 runner fails ≥ 3 rules of R1–R4 · G3–G6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 7200000,
+              "annotations": [
+                {
+                  "type": "note",
+                  "description": "runner exit code 1"
+                },
+                {
+                  "type": "note",
+                  "description": "BUG_MODE=1: 42/45 passed · rules failing: G3 G4 G6"
+                },
+                {
+                  "type": "gif-window",
+                  "description": "5.2 s recorded (5.2 s)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 315452,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "buffer": "ChtbMm1SdW5uaW5nIBtbMjJtNDUbWzJtIHRlc3RzIHVzaW5nIBtbMjJtMRtbMm0gd29ya2VyG1syMm0K"
+                    },
+                    {
+                      "buffer": "Cg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMS80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTEgcF9wY3QgPSAzOSAo4LiV4LmI4Liz4LiB4Lin4LmI4Liy4LmA4Liq4LmJ4LiZIDQwKSDihpIgV0FSTiAo4LiI4Liy4LiBIFIyKQo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMi80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTIgcF9wY3QgPSA0MCDihpIgV0FSTgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMy80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTMgcF9wY3QgPSA0MSDihpIgV0FSTgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNC80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTQgcF9wY3QgPSA2OSAo4LiV4LmI4Liz4LiB4Lin4LmI4Liy4LmA4Liq4LmJ4LiZIDcwKSDihpIgV0FSTgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNS80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTUgcF9wY3QgPSA3MCDihpIgQUxFUlQK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNi80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIxLTYgcF9wY3QgPSA3MSDihpIgQUxFUlQK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNy80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIyLTEgcF9wY3QgPSAzNCDihpIgT0sK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbOC80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIyLTIgcF9wY3QgPSAzNSDihpIgV0FSTgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbOS80NV0gW2Nocm9taXVtXSDigLogbWluLnNwZWMudHM6MTQ4Ojcg4oC6IFRDLVIyLTMgcF9wY3QgPSAzNiDihpIgV0FSTgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTAvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SMy0xIOC5gOC4oeC4hiA1OSDguYHguJbguKfguIjguLLguIEgMTAwIChQTkcgMTAwIMOXIDEwMCkg4oaSIE9LCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTEvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SMy0yIOC5gOC4oeC4hiA2MCDguYHguJbguKcgKFcgw5cgMTAwID0gNjAgw5cgUCkg4oaSIE9LCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTIvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SMy0zIOC5gOC4oeC4hiA2MSDguYHguJbguKcg4oaSIElOVkFMSUQK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTMvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SNC0xIOC4lOC5ieC4suC4meC4quC4seC5ieC4mSA5OSDihpIgSU5WQUxJRAo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTQvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SNC0yIOC4lOC5ieC4suC4meC4quC4seC5ieC4mSAxMDAg4oaSIE9LCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTUvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1SNC0zIOC4lOC5ieC4suC4meC4quC4seC5ieC4mSAxMDEg4oaSIE9LCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTYvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1QUkktMSBwOTAgKEFMRVJUKSArIOC5gOC4oeC4hiA2MSDguYHguJbguKcg4oaSIElOVkFMSUQgKEc3KQo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTcvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE0ODo3IOKAuiBUQy1QUkktMiBwOTAgKEFMRVJUKSArIDk5IMOXIDEyOCDihpIgSU5WQUxJRCAoRzcpCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTgvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE1NTo1IOKAuiBUQy1TVU0tMSDguKvguJnguYnguLLguKrguKPguLjguJvguIrguLjguJTguIfguLLguJkgcDEwIMK3IHA0NSDCtyBwNzIgwrcgcDkwIOKGkiBPSyAxIMK3IFdBUk4gMSDCtyBBTEVSVCAyIMK3IOC4quC4o+C4uOC4myBwOTAg4oaSIHA3MiDihpIgcDQ1Cg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMTkvNDVdIFtjaHJvbWl1bV0g4oC6IG1pbi5zcGVjLnRzOjE3NTo1IOKAuiBUQy1NT0NLLTEg4LiK4Li34LmI4Lit4LmE4Lif4Lil4LmM4LmE4Lih4LmI4LiV4Lij4LiH4Lij4Li54Lib4LmB4Lia4LiaIGhvdXNlLnBuZyDihpIgT0sgKOC4hOC5iOC4suC4leC4seC5ieC4h+C4leC5ieC4mSBwMTApCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjAvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NTYwOjUg4oC6IFRDLVNZUy0xIGhlYWx0aCAyMDAgeyJzdGF0dXMiOiJvayJ9IMK3IGJ1aWxkLXN0YW1wIG9uIGV2ZXJ5IHBhZ2UgKHRhZyDCtyBtb2NrIMK3IGNvbW1pdCDCtyBVVEMpCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjEvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NTk4OjUg4oC6IFRDLUFVVEgtMSA0IGFjY291bnRzIHNpZ24gaW4gwrcgc3RhZmYxICsgd3JvbmctcGFzcyDihpIgbG9naW4tZXJyb3IsIG5vIHNlc3Npb24K"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjIvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NjI0OjUg4oC6IFRDLVVJLTEgMzAwIHJlc3VsdC1yb3dzIG9uIG9uZSBwYWdlLCBuZXdlc3QgYmF0Y2ggb24gdG9wIMK3IHJlcG9ydC1kYXRlID0gdG9kYXkgQXNpYS9CYW5na29rCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjMvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NjQxOjUg4oC6IFRDLUcxLTEgbm9ybWFsIGJhdGNoIG9mIDMwIGFjY2VwdGVkIMK3IDMwIHJvd3MgZmluYWwg4omkIDYwIHMK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjQvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NjU0OjUg4oC6IFRDLUcxLTIgYmF0Y2ggb2YgMzEgYW5kIGJhdGNoIG9mIDAgcmVqZWN0ZWQgwrcgc3VibWl0LWVycm9yIMK3IDAgcm93cwo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjUvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NjY4OjUg4oC6IFRDLUcyLTEgaW1hZ2Ugb2YgZXhhY3RseSA1IE1CICg1LDI0Miw4ODAgYnl0ZXMpIGFjY2VwdGVkIOKGkiBPSwo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjYvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6Njc4OjUg4oC6IFRDLUcyLTIgNSBNQiArIDEgYnl0ZSDCtyBub24taW1hZ2Ug4oaSIHdob2xlIGJhdGNoIHJlamVjdGVkIMK3IDAgcm93cwo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjcvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6Njk0OjUg4oC6IFRDLUczLTEgdXJnZW50IGJhdGNoIG9mIDUgYWNjZXB0ZWQgwrcgZXZlcnkgcm93IGRhdGEtdXJnZW50PSJ0cnVlIgo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjgvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzAzOjUg4oC6IFRDLUczLTIgdXJnZW50IGJhdGNoIG9mIDYgcmVqZWN0ZWQgwrcgc3VibWl0LWVycm9yIMK3IDAgcm93cwo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMks="
+                    },
+                    {
+                      "buffer": "G1szMW0gIDEpIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzAzOjUg4oC6IFRDLUczLTIgdXJnZW50IGJhdGNoIG9mIDYgcmVqZWN0ZWQgwrcgc3VibWl0LWVycm9yIMK3IDAgcm93cyAbWzJt4pSAG1syMm0bWzM5bQoKICAgIEVycm9yOiB1cmdlbnQgYmF0Y2ggb2YgNiBhY2NlcHRlZCAoSFRUUCAyMDApCgogICAgG1sybWV4cGVjdCgbWzIybRtbMzFtcmVjZWl2ZWQbWzM5bRtbMm0pLhtbMjJtdG9CZRtbMm0oG1syMm0bWzMybWV4cGVjdGVkG1szOW0bWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHkbWzIybQoKICAgIEV4cGVjdGVkOiAbWzMybWZhbHNlG1szOW0KICAgIFJlY2VpdmVkOiAbWzMxbXRydWUbWzM5bQoKICAgIBtbMG0gG1s5MG0gNzA0IHwbWzM5bSAgIBtbMzZtY29uc3QbWzM5bSBwYWdlIBtbMzNtPRtbMzltIBtbMzZtYXdhaXQbWzM5bSByZWMoYnJvd3NlchtbMzNtLBtbMzltIBtbMzJtJ3N0YWZmMScbWzM5bSkbWzMzbTsbWzM5bQogICAgIBtbOTBtIDcwNSB8G1szOW0gICAbWzM2bWNvbnN0G1szOW0gciAbWzMzbT0bWzM5bSAbWzM2bWF3YWl0G1szOW0gc3VibWl0VUkocGFnZRtbMzNtLBtbMzltIGZ4cyhuYW1lcygbWzMybSdwMTBfdScbWzM5bRtbMzNtLBtbMzltIBtbMzVtMRtbMzltG1szM20sG1szOW0gG1szNW02G1szOW0bWzMzbSwbWzM5bSAbWzM1bTEbWzM5bSkpG1szM20sG1szOW0gG1szNm10cnVlG1szOW0pG1szM207G1szOW0KICAgIBtbMzFtG1sxbT4bWzIybRtbMzltG1s5MG0gNzA2IHwbWzM5bSAgIGV4cGVjdChyG1szM20uG1szOW1hY2NlcHRlZBtbMzNtLBtbMzltIBtbMzJtYHVyZ2VudCBiYXRjaCBvZiA2IGFjY2VwdGVkIChIVFRQICR7ci5zdGF0dXN9KWAbWzM5bSkbWzMzbS4bWzM5bXRvQmUoG1szNm1mYWxzZRtbMzltKRtbMzNtOxtbMzltCiAgICAgG1s5MG0gICAgIHwbWzM5bSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgG1szMW0bWzFtXhtbMjJtG1szOW0KICAgICAbWzkwbSA3MDcgfBtbMzltICAgZXhwZWN0KHIbWzMzbS4bWzM5bXN0YXR1cykbWzMzbS4bWzM5bXRvQmUoG1szNW00MDAbWzM5bSkbWzMzbTsbWzM5bQogICAgIBtbOTBtIDcwOCB8G1szOW0gICBleHBlY3QochtbMzNtLhtbMzltZXJyb3IbWzMzbSwbWzM5bSAbWzMybSdzdWJtaXQtZXJyb3InG1szOW0pG1szM20uG1szOW1ub3QbWzMzbS4bWzM5bXRvQmUoG1szMm0nJxtbMzltKRtbMzNtOxtbMzltCiAgICAgG1s5MG0gNzA5IHwbWzM5bSAgIGV4cGVjdCgoG1szNm1hd2FpdBtbMzltIHJlc3VsdFJvd3MocGFnZSkpG1szM20uG1szOW1sZW5ndGgbWzMzbSwbWzM5bSAbWzMybSdyb3dzIGFmdGVyIHRoZSByZWplY3RlZCB1cmdlbnQgYmF0Y2gnG1szOW0pG1szM20uG1szOW10b0JlKBtbMzVtMBtbMzltKRtbMzNtOxtbMzltG1swbQogICAgG1sybSAgICBhdCAvd29ya3NwYWNlL3BsYW5zL3JlcG8tMTZiL2h3L3Rlc3QvZTJlL3J1bGVzLnNwZWMudHM6NzA2OjcxG1syMm0KChtbMm0gICAgYXR0YWNobWVudCAjMTogG1sxbXNjcmVlbnNob3QbWzJtIChpbWFnZS9wbmcpIBtbMm3ilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAbWzJtG1syMm0KG1sybSAgICB0ZXN0LXJlc3VsdHMvcnVsZXMtVEMtQlVHLTEtQlVHLU1PREUtMS0tNDZhZjMtLeKJpS0zLXJ1bGVzLW9mLVIx4oCTUjQtwrctRzPigJNHNi1jaHJvbWl1bS9idWcxL3Rlc3QtcmVzdWx0cy9ydWxlcy1UQy1HMy0yLXVyZ2VudC1iYXRjaC0wNzA2Ni10ZWQtwrctc3VibWl0LWVycm9yLcK3LTAtcm93cy1jaHJvbWl1bS90ZXN0LWZhaWxlZC0xLnBuZxtbMjJtChtbMm0gICAgG1sybeKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgBtbMm0bWzIybQoKG1sybSAgICBFcnJvciBDb250ZXh0OiB0ZXN0LXJlc3VsdHMvcnVsZXMtVEMtQlVHLTEtQlVHLU1PREUtMS0tNDZhZjMtLeKJpS0zLXJ1bGVzLW9mLVIx4oCTUjQtwrctRzPigJNHNi1jaHJvbWl1bS9idWcxL3Rlc3QtcmVzdWx0cy9ydWxlcy1UQy1HMy0yLXVyZ2VudC1iYXRjaC0wNzA2Ni10ZWQtwrctc3VibWl0LWVycm9yLcK3LTAtcm93cy1jaHJvbWl1bS9lcnJvci1jb250ZXh0Lm1kG1syMm0KChtbMm0gICAgYXR0YWNobWVudCAjMzogG1sxbXRyYWNlG1sybSAoYXBwbGljYXRpb24vemlwKSAbWzJt4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAG1sybRtbMjJtChtbMm0gICAgdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUJVRy0xLUJVRy1NT0RFLTEtLTQ2YWYzLS3iiaUtMy1ydWxlcy1vZi1SMeKAk1I0LcK3LUcz4oCTRzYtY2hyb21pdW0vYnVnMS90ZXN0LXJlc3VsdHMvcnVsZXMtVEMtRzMtMi11cmdlbnQtYmF0Y2gtMDcwNjYtdGVkLcK3LXN1Ym1pdC1lcnJvci3Cty0wLXJvd3MtY2hyb21pdW0vdHJhY2UuemlwG1syMm0KG1sybSAgICBVc2FnZTobWzIybQoKG1sybSAgICAgICAgbnB4IHBsYXl3cmlnaHQgc2hvdy10cmFjZSB0ZXN0LXJlc3VsdHMvcnVsZXMtVEMtQlVHLTEtQlVHLU1PREUtMS0tNDZhZjMtLeKJpS0zLXJ1bGVzLW9mLVIx4oCTUjQtwrctRzPigJNHNi1jaHJvbWl1bS9idWcxL3Rlc3QtcmVzdWx0cy9ydWxlcy1UQy1HMy0yLXVyZ2VudC1iYXRjaC0wNzA2Ni10ZWQtwrctc3VibWl0LWVycm9yLcK3LTAtcm93cy1jaHJvbWl1bS90cmFjZS56aXAbWzIybQoKG1sybSAgICAbWzJt4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAG1sybRtbMjJtCgoK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMjkvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzEyOjUg4oC6IFRDLUc0LTEgdXJnZW50IDQgOiBub3JtYWwgMSBieSBkYXRhLXNlcSAocGF1c2VkIOKGkiBub3JtYWwgMTAg4oaSIHVyZ2VudCA1IOKGkiB1cmdlbnQgNSDihpIgcmVzdW1lKQo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMks="
+                    },
+                    {
+                      "buffer": "G1szMW0gIDIpIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzEyOjUg4oC6IFRDLUc0LTEgdXJnZW50IDQgOiBub3JtYWwgMSBieSBkYXRhLXNlcSAocGF1c2VkIOKGkiBub3JtYWwgMTAg4oaSIHVyZ2VudCA1IOKGkiB1cmdlbnQgNSDihpIgcmVzdW1lKSAbWzM5bQoKICAgIEVycm9yOiA1IHVyZ2VudCBpbiBhIHJvdyBhdCBzZXEgNSB3aGlsZSBhIG5vcm1hbCB3YWl0czogVVVVVVVOVVVVVVVOTk5OTk5OTk4KCiAgICAbWzJtZXhwZWN0KBtbMjJtG1szMW1yZWNlaXZlZBtbMzltG1sybSkuG1syMm10b0JlG1sybSgbWzIybRtbMzJtZXhwZWN0ZWQbWzM5bRtbMm0pIC8vIE9iamVjdC5pcyBlcXVhbGl0eRtbMjJtCgogICAgRXhwZWN0ZWQ6IBtbMzJtZmFsc2UbWzM5bQogICAgUmVjZWl2ZWQ6IBtbMzFtdHJ1ZRtbMzltCgogICAgG1swbSAbWzkwbSA3NDQgfBtbMzltICAgICBydW4gG1szM209G1szOW0gchtbMzNtLhtbMzltdXJnZW50IBtbMzNtPT09G1szOW0gG1szMm0ndHJ1ZScbWzM5bSAbWzMzbT8bWzM5bSBydW4gG1szM20rG1szOW0gG1szNW0xG1szOW0gG1szM206G1szOW0gG1szNW0wG1szOW0bWzMzbTsbWzM5bQogICAgIBtbOTBtIDc0NSB8G1szOW0gICAgIBtbMzZtY29uc3QbWzM5bSBub3JtYWxXYWl0aW5nIBtbMzNtPRtbMzltIG9yZGVyG1szM20uG1szOW1zb21lKCh4KSAbWzMzbT0+G1szOW0geBtbMzNtLhtbMzltdXJnZW50IBtbMzNtIT09G1szOW0gG1szMm0ndHJ1ZScbWzM5bSAbWzMzbSYmG1szOW0gG1szM21OdW1iZXIbWzM5bSh4G1szM20uG1szOW1zZXEpIBtbMzNtPhtbMzltIBtbMzNtTnVtYmVyG1szOW0ochtbMzNtLhtbMzltc2VxKSkbWzMzbTsbWzM5bQogICAgG1szMW0bWzFtPhtbMjJtG1szOW0bWzkwbSA3NDYgfBtbMzltICAgICBleHBlY3QocnVuIBtbMzNtPhtbMzltIBtbMzVtNBtbMzltIBtbMzNtJiYbWzM5bSBub3JtYWxXYWl0aW5nG1szM20sG1szOW0gG1szMm1gJHtydW59IHVyZ2VudCBpbiBhIHJvdyBhdCBzZXEgJHtyLnNlcX0gd2hpbGUgYSBub3JtYWwgd2FpdHM6ICR7cGF0dGVybn1gG1szOW0pG1szM20uG1szOW10b0JlKBtbMzZtZmFsc2UbWzM5bSkbWzMzbTsbWzM5bQogICAgIBtbOTBtICAgICB8G1szOW0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIBtbMzFtG1sxbV4bWzIybRtbMzltCiAgICAgG1s5MG0gNzQ3IHwbWzM5bSAgIH0KICAgICAbWzkwbSA3NDggfBtbMzltICAgG1szNm1jb25zdBtbMzltIG5vcm1hbHMgG1szM209G1szOW0gb3JkZXIbWzMzbS4bWzM5bWZpbHRlcigocikgG1szM209PhtbMzltIHIbWzMzbS4bWzM5bXVyZ2VudCAbWzMzbSE9PRtbMzltIBtbMzJtJ3RydWUnG1szOW0pG1szM207G1szOW0KICAgICAbWzkwbSA3NDkgfBtbMzltICAgG1szNm1jb25zdBtbMzltIGxhc3RVcmdlbnQgG1szM209G1szOW0gG1szM21NYXRoG1szOW0bWzMzbS4bWzM5bW1heCgbWzMzbS4uLhtbMzltb3JkZXIbWzMzbS4bWzM5bWZpbHRlcigocikgG1szM209PhtbMzltIHIbWzMzbS4bWzM5bXVyZ2VudCAbWzMzbT09PRtbMzltIBtbMzJtJ3RydWUnG1szOW0pG1szM20uG1szOW1tYXAoKHIpIBtbMzNtPT4bWzM5bSAbWzMzbU51bWJlchtbMzltKHIbWzMzbS4bWzM5bXNlcSkpKRtbMzNtOxtbMzltG1swbQogICAgG1sybSAgICBhdCAvd29ya3NwYWNlL3BsYW5zL3JlcG8tMTZiL2h3L3Rlc3QvZTJlL3J1bGVzLnNwZWMudHM6NzQ2OjExMxtbMjJtCgobWzJtICAgIGF0dGFjaG1lbnQgIzE6IBtbMW1zY3JlZW5zaG90G1sybSAoaW1hZ2UvcG5nKSAbWzJt4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAG1sybRtbMjJtChtbMm0gICAgdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUJVRy0xLUJVRy1NT0RFLTEtLTQ2YWYzLS3iiaUtMy1ydWxlcy1vZi1SMeKAk1I0LcK3LUcz4oCTRzYtY2hyb21pdW0vYnVnMS90ZXN0LXJlc3VsdHMvcnVsZXMtVEMtRzQtMS11cmdlbnQtNC1ub3ItNzc0NzktZ2VudC01LeKGki11cmdlbnQtNS3ihpItcmVzdW1lLS1jaHJvbWl1bS90ZXN0LWZhaWxlZC0xLnBuZxtbMjJtChtbMm0gICAgG1sybeKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgBtbMm0bWzIybQoKG1sybSAgICBFcnJvciBDb250ZXh0OiB0ZXN0LXJlc3VsdHMvcnVsZXMtVEMtQlVHLTEtQlVHLU1PREUtMS0tNDZhZjMtLeKJpS0zLXJ1bGVzLW9mLVIx4oCTUjQtwrctRzPigJNHNi1jaHJvbWl1bS9idWcxL3Rlc3QtcmVzdWx0cy9ydWxlcy1UQy1HNC0xLXVyZ2VudC00LW5vci03NzQ3OS1nZW50LTUt4oaSLXVyZ2VudC01LeKGki1yZXN1bWUtLWNocm9taXVtL2Vycm9yLWNvbnRleHQubWQbWzIybQoKG1sybSAgICBhdHRhY2htZW50ICMzOiAbWzFtdHJhY2UbWzJtIChhcHBsaWNhdGlvbi96aXApIBtbMm3ilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAbWzJtG1syMm0KG1sybSAgICB0ZXN0LXJlc3VsdHMvcnVsZXMtVEMtQlVHLTEtQlVHLU1PREUtMS0tNDZhZjMtLeKJpS0zLXJ1bGVzLW9mLVIx4oCTUjQtwrctRzPigJNHNi1jaHJvbWl1bS9idWcxL3Rlc3QtcmVzdWx0cy9ydWxlcy1UQy1HNC0xLXVyZ2VudC00LW5vci03NzQ3OS1nZW50LTUt4oaSLXVyZ2VudC01LeKGki1yZXN1bWUtLWNocm9taXVtL3RyYWNlLnppcBtbMjJtChtbMm0gICAgVXNhZ2U6G1syMm0KChtbMm0gICAgICAgIG5weCBwbGF5d3JpZ2h0IHNob3ctdHJhY2UgdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUJVRy0xLUJVRy1NT0RFLTEtLTQ2YWYzLS3iiaUtMy1ydWxlcy1vZi1SMeKAk1I0LcK3LUcz4oCTRzYtY2hyb21pdW0vYnVnMS90ZXN0LXJlc3VsdHMvcnVsZXMtVEMtRzQtMS11cmdlbnQtNC1ub3ItNzc0NzktZ2VudC01LeKGki11cmdlbnQtNS3ihpItcmVzdW1lLS1jaHJvbWl1bS90cmFjZS56aXAbWzIybQoKG1sybSAgICAbWzJt4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAG1sybRtbMjJtCgo="
+                    },
+                    {
+                      "buffer": "Cg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzAvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzU4OjUg4oC6IFRDLUc0LTIgbm8gbm9ybWFsIHdhaXRpbmcg4oaSIHVyZ2VudCBtYXkgcnVuIG9uOiBkYXRhLXNlcSAx4oCTMTAgYWxsIHVyZ2VudAo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzEvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6Nzc5OjUg4oC6IFRDLUc1LTEgZmFpbDIg4oaSIE9LIGFmdGVyIDMgYXR0ZW1wdHMgwrcgb2sg4oaSIDEgYXR0ZW1wdAo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzIvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzkzOjUg4oC6IFRDLUc1LTIgcG9pc29uIOKGkiBFUlJPUiBhZnRlciAzIGF0dGVtcHRzIMK3IHJlc3Qgb2YgdGhlIGJhdGNoIGRvbmUgwrcgcmVzdWJtaXQgaXMgYSBuZXcgaXRlbQo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzMvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6ODE3OjUg4oC6IFRDLUc2LTEgcXVldWUgY2FwOiBQICsgbiA9IDE5OSBhbmQgMjAwIGFjY2VwdGVkIMK3IDIwMSDihpIgNDI5IFJldHJ5LUFmdGVyIDYwIMK3IHRlbGVtZXRyeS1wZW5kaW5nIDIwMAo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMks="
+                    },
+                    {
+                      "buffer": "G1szMW0gIDMpIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6ODE3OjUg4oC6IFRDLUc2LTEgcXVldWUgY2FwOiBQICsgbiA9IDE5OSBhbmQgMjAwIGFjY2VwdGVkIMK3IDIwMSDihpIgNDI5IFJldHJ5LUFmdGVyIDYwIMK3IHRlbGVtZXRyeS1wZW5kaW5nIDIwMCAbWzM5bQoKICAgIEVycm9yOiBQICsgbiA9IDIwMSBhY2NlcHRlZCAoSFRUUCAyMDApCgogICAgG1sybWV4cGVjdCgbWzIybRtbMzFtcmVjZWl2ZWQbWzM5bRtbMm0pLhtbMjJtdG9CZRtbMm0oG1syMm0bWzMybWV4cGVjdGVkG1szOW0bWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHkbWzIybQoKICAgIEV4cGVjdGVkOiAbWzMybWZhbHNlG1szOW0KICAgIFJlY2VpdmVkOiAbWzMxbXRydWUbWzM5bQoKICAgIBtbMG0gG1s5MG0gODI5IHwbWzM5bSAgICAgG1szNm1hd2FpdBtbMzltIHBhZ2UbWzMzbS4bWzM5bWdvdG8oG1szMm0nL3N1Ym1pdCcbWzM5bSkbWzMzbTsbWzM5bQogICAgIBtbOTBtIDgzMCB8G1szOW0gICAgIBtbMzZtY29uc3QbWzM5bSByMjAxIBtbMzNtPRtbMzltIBtbMzZtYXdhaXQbWzM5bSBzdWJtaXRVSShwYWdlG1szM20sG1szOW0gW2Z4KBtbMzJtJ3AxMF8yMS5wbmcnG1szOW0pXSkbWzMzbTsbWzM5bSAbWzkwbS8vIFAgKyBuID0gMjAxG1szOW0KICAgIBtbMzFtG1sxbT4bWzIybRtbMzltG1s5MG0gODMxIHwbWzM5bSAgICAgZXhwZWN0KHIyMDEbWzMzbS4bWzM5bWFjY2VwdGVkG1szM20sG1szOW0gG1szMm1gUCArIG4gPSAyMDEgYWNjZXB0ZWQgKEhUVFAgJHtyMjAxLnN0YXR1c30pYBtbMzltKRtbMzNtLhtbMzltdG9CZSgbWzM2bWZhbHNlG1szOW0pG1szM207G1szOW0KICAgICAbWzkwbSAgICAgfBtbMzltICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIBtbMzFtG1sxbV4bWzIybRtbMzltCiAgICAgG1s5MG0gODMyIHwbWzM5bSAgICAgZXhwZWN0KHIyMDEbWzMzbS4bWzM5bXN0YXR1cxtbMzNtLBtbMzltIBtbMzJtJ0hUVFAgb2YgUCArIG4gPSAyMDEnG1szOW0pG1szM20uG1szOW10b0JlKBtbMzVtNDI5G1szOW0pG1szM207G1szOW0KICAgICAbWzkwbSA4MzMgfBtbMzltICAgICBleHBlY3QocjIwMRtbMzNtLhtbMzltcmV0cnlBZnRlchtbMzNtLBtbMzltIBtbMzJtJ1JldHJ5LUFmdGVyJxtbMzltKRtbMzNtLhtbMzltdG9CZSgbWzMybSc2MCcbWzM5bSkbWzMzbTsbWzM5bQogICAgIBtbOTBtIDgzNCB8G1szOW0gICAgIGV4cGVjdChyMjAxG1szM20uG1szOW1lcnJvchtbMzNtLBtbMzltIBtbMzJtJ3N1Ym1pdC1lcnJvcicbWzM5bSkbWzMzbS4bWzM5bW5vdBtbMzNtLhtbMzltdG9CZSgbWzMybScnG1szOW0pG1szM207G1szOW0bWzBtCiAgICAbWzJtICAgIGF0IC93b3Jrc3BhY2UvcGxhbnMvcmVwby0xNmIvaHcvdGVzdC9lMmUvcnVsZXMuc3BlYy50czo4MzE6NzMbWzIybQoKG1sybSAgICBhdHRhY2htZW50ICMxOiAbWzFtc2NyZWVuc2hvdBtbMm0gKGltYWdlL3BuZykgG1sybeKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgBtbMm0bWzIybQobWzJtICAgIHRlc3QtcmVzdWx0cy9ydWxlcy1UQy1CVUctMS1CVUctTU9ERS0xLS00NmFmMy0t4omlLTMtcnVsZXMtb2YtUjHigJNSNC3Cty1HM+KAk0c2LWNocm9taXVtL2J1ZzEvdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUc2LTEtcXVldWUtY2FwLVAtLTBkODBiLS02MC3Cty10ZWxlbWV0cnktcGVuZGluZy0yMDAtY2hyb21pdW0vdGVzdC1mYWlsZWQtMS5wbmcbWzIybQobWzJtICAgIBtbMm3ilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAbWzJtG1syMm0KChtbMm0gICAgRXJyb3IgQ29udGV4dDogdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUJVRy0xLUJVRy1NT0RFLTEtLTQ2YWYzLS3iiaUtMy1ydWxlcy1vZi1SMeKAk1I0LcK3LUcz4oCTRzYtY2hyb21pdW0vYnVnMS90ZXN0LXJlc3VsdHMvcnVsZXMtVEMtRzYtMS1xdWV1ZS1jYXAtUC0tMGQ4MGItLTYwLcK3LXRlbGVtZXRyeS1wZW5kaW5nLTIwMC1jaHJvbWl1bS9lcnJvci1jb250ZXh0Lm1kG1syMm0KChtbMm0gICAgYXR0YWNobWVudCAjMzogG1sxbXRyYWNlG1sybSAoYXBwbGljYXRpb24vemlwKSAbWzJt4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAG1sybRtbMjJtChtbMm0gICAgdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUJVRy0xLUJVRy1NT0RFLTEtLTQ2YWYzLS3iiaUtMy1ydWxlcy1vZi1SMeKAk1I0LcK3LUcz4oCTRzYtY2hyb21pdW0vYnVnMS90ZXN0LXJlc3VsdHMvcnVsZXMtVEMtRzYtMS1xdWV1ZS1jYXAtUC0tMGQ4MGItLTYwLcK3LXRlbGVtZXRyeS1wZW5kaW5nLTIwMC1jaHJvbWl1bS90cmFjZS56aXAbWzIybQobWzJtICAgIFVzYWdlOhtbMjJtCgobWzJtICAgICAgICBucHggcGxheXdyaWdodCBzaG93LXRyYWNlIHRlc3QtcmVzdWx0cy9ydWxlcy1UQy1CVUctMS1CVUctTU9ERS0xLS00NmFmMy0t4omlLTMtcnVsZXMtb2YtUjHigJNSNC3Cty1HM+KAk0c2LWNocm9taXVtL2J1ZzEvdGVzdC1yZXN1bHRzL3J1bGVzLVRDLUc2LTEtcXVldWUtY2FwLVAtLTBkODBiLS02MC3Cty10ZWxlbWV0cnktcGVuZGluZy0yMDAtY2hyb21pdW0vdHJhY2UuemlwG1syMm0KChtbMm0gICAgG1sybeKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgBtbMm0bWzIybQoKCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzQvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6ODQ3OjUg4oC6IFRDLUc2LTIgbm9ybWFsIHF1ZXVlIGZ1bGw6IHVyZ2VudCA1IHN0aWxsIGFjY2VwdGVkIMK3IG5vcm1hbCA5IHZpYSBBUEkg4oaSIDQyOSBSZXRyeS1BZnRlciAxMjAK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzUvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6ODgxOjUg4oC6IFRDLUc4LTEgb3ZlcnJpZGUgcmVhc29uIDkg4oaSIG92ZXJyaWRlLWVycm9yIMK3IDEwIMK3IDExIOKGkiBPSyDCtyBkYXRhLW9yaWdpbmFsLXN0YXR1cyBXQVJOCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzYvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTAxOjUg4oC6IFRDLUc4LTIgc3RhZmYxOiBubyBvdmVycmlkZS1vcGVuIG9uIC9yZXN1bHRzIMK3IFBPU1QgL2FwaS9vdmVycmlkZSDihpIgNDAzCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzcvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTE4OjUg4oC6IFRDLUc5LTEgb2tfcmF0ZSBpZ25vcmVzIElOVkFMSUQgLyBFUlJPUiDCtyBOQSDCtyBmb2xsb3dzIG92ZXJyaWRlICg0MC4wIHJlZCDihpIgNjAuMCBub25lKQo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzgvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTQwOjUg4oC6IFRDLUc5LTIgaGFsZi11cCBhdCB0aGUgbWlkcG9pbnQ6IDE5NyBPSyArIDIwMyBXQVJOIOKGkiA0OS4zIChub3QgNDkuMikgcmVkCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbMzkvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTU5Ojcg4oC6IFRDLUcxMC0xIHJlZCBiZWxvdyA1MC4wOiAxNjcgT0sgKyAxNjggV0FSTiDihpIgNDkuOSByZWQK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDAvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTU5Ojcg4oC6IFRDLUcxMC0yIHJlZCBiZWxvdyA1MC4wOiAxIE9LICsgMSBXQVJOIOKGkiA1MC4wIG5vbmUK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDEvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTU5Ojcg4oC6IFRDLUcxMC0zIHJlZCBiZWxvdyA1MC4wOiAxNjggT0sgKyAxNjcgV0FSTiDihpIgNTAuMSBub25lCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDIvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTc3OjUg4oC6IFRDLUcxMS0xIENTViBoZWFkZXIgYW5kIGV2ZXJ5IGNlbGwgPSByZXBvcnQtcm93IChkYXRhIG9mIFRDLUc5LTEpCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDMvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6OTk4OjUg4oC6IFRDLUcxMi0xIDMgcm9sZXM6IHN0YWZmMiBjYW5ub3Qgc2VlIFUxIMK3IHN0YWZmMSBubyAvdGVsZW1ldHJ5IMK3IGFkbWluMSBubyBzdWJtaXQgLyBvdmVycmlkZSAvIHJlcG9ydCDCtyByZXZpZXdlcjEgc2VlcyAyIHVuaXRzCg=="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDQvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6MTA0Njo1IOKAuiBUQy1MQi0xIDMwIGl0ZW1zIOKGkiAyIHVwc3RyZWFtLXJvd3MgZGF0YS1jb3VudCA+IDAgwrcgbmdpbnhfYWNjZXNzLmxvZzogMiB1cHN0cmVhbXMgwrcgbGFzdCBmaWVsZCBTVFVERU5UX1RBRwo="
+                    },
+                    {
+                      "buffer": "G1sxQRtbMktbNDUvNDVdIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6MTA3Mzo1IOKAuiBUQy1GTy0xIGZhaWxvdmVyIChtb2NrKTogY29tcG9zZSBzdG9wIG1vY2stYWktMSDihpIgMjAgKyAxIGl0ZW1zIG5vbmUgRVJST1IgwrcgbW9jay1haS0xIGRvd24gwrcgb3RoZXIgdXAK"
+                    },
+                    {
+                      "buffer": "G1sxQRtbMks="
+                    },
+                    {
+                      "buffer": "G1szMW0gIDMgZmFpbGVkG1szOW0KG1szMW0gICAgW2Nocm9taXVtXSDigLogcnVsZXMuc3BlYy50czo3MDM6NSDigLogVEMtRzMtMiB1cmdlbnQgYmF0Y2ggb2YgNiByZWplY3RlZCDCtyBzdWJtaXQtZXJyb3IgwrcgMCByb3dzIBtbMm3ilIDilIAbWzIybRtbMzltChtbMzFtICAgIFtjaHJvbWl1bV0g4oC6IHJ1bGVzLnNwZWMudHM6NzEyOjUg4oC6IFRDLUc0LTEgdXJnZW50IDQgOiBub3JtYWwgMSBieSBkYXRhLXNlcSAocGF1c2VkIOKGkiBub3JtYWwgMTAg4oaSIHVyZ2VudCA1IOKGkiB1cmdlbnQgNSDihpIgcmVzdW1lKSAbWzM5bQobWzMxbSAgICBbY2hyb21pdW1dIOKAuiBydWxlcy5zcGVjLnRzOjgxNzo1IOKAuiBUQy1HNi0xIHF1ZXVlIGNhcDogUCArIG4gPSAxOTkgYW5kIDIwMCBhY2NlcHRlZCDCtyAyMDEg4oaSIDQyOSBSZXRyeS1BZnRlciA2MCDCtyB0ZWxlbWV0cnktcGVuZGluZyAyMDAgG1szOW0KG1szMm0gIDQyIHBhc3NlZBtbMzltG1sybSAoNS4wbSkbWzIybQo="
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:19:29.772Z",
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "runner exit code 1"
+                    },
+                    {
+                      "type": "note",
+                      "description": "BUG_MODE=1: 42/45 passed · rules failing: G3 G4 G6"
+                    },
+                    {
+                      "type": "gif-window",
+                      "description": "5.2 s recorded (5.2 s)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "bug1-runner-results",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-BUG-1-BUG-MODE-1--46af3--≥-3-rules-of-R1–R4-·-G3–G6-chromium/bug1/results.json"
+                    },
+                    {
+                      "name": "bug1-summary",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-BUG-1-BUG-MODE-1--46af3--≥-3-rules-of-R1–R4-·-G3–G6-chromium/bug1/summary.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/repo-16b/hw/test/e2e/test-results/rules-TC-BUG-1-BUG-MODE-1--46af3--≥-3-rules-of-R1–R4-·-G3–G6-chromium/videos/page@c77f75cf1f783dbead6597fb25871472.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5947b461d8505a22fe31-f73cecef27d4f9ec3e88",
+          "file": "rules.spec.ts",
+          "line": 1115,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T14:14:26.944Z",
+    "duration": 618474.6190000001,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

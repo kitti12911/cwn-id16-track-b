@@ -1,0 +1,47 @@
+{
+ "run_id": "r20261215-164614-pnb",
+ "goal": "D3 cross-vendor review of the Test Plans of repo-16a (09 BloodCount) and repo-16b (06 StormEye), written by Claude Code",
+ "started": "2026-12-15T16:46:14+07:00",
+ "nodes": {
+  "d3_review_16a": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T16:46:14+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T16:47:14+07:00",
+   "seconds": 60.2,
+   "input_tokens": 194499,
+   "output_tokens": 2449,
+   "models": [
+    "gpt-6.1-terra/xhigh"
+   ],
+   "rounds": null
+  },
+  "d3_review_16b": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T16:46:14+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T16:47:23+07:00",
+   "seconds": 69.5,
+   "input_tokens": 190137,
+   "output_tokens": 3029,
+   "models": [
+    "gpt-6.1-terra/xhigh"
+   ],
+   "rounds": null
+  }
+ },
+ "switches": [],
+ "workers": [
+  "cyolo1"
+ ],
+ "stopped": {},
+ "finished": "2026-12-15T16:47:23+07:00"
+}

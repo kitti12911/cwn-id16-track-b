@@ -1,0 +1,2 @@
+- [yolo2 17:08:13] B06: read docs/app; writing tests/e2e/rules.spec.ts (27 TCs of 4.2 minus GPU-1). Prep via API, video only in check window (manual recordVideo contexts). FO-1 uses compose project found by working_dir label.
+- [yolo2 17:13:26] B06 done: rules.spec.ts (27 tests) + playwright.config.ts; typecheck/list verified, not executed against stack.

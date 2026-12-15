@@ -1,0 +1,8 @@
+- [yolo2 19:34:08] B11 started: security + evidence review
+- [yolo2 19:38:42] B11 done: SECURITY-CHECK.md + .gitignore + logs/.gitkeep; findings F1-F5 posted on board
+- [yolo2 19:40:03] B11 round 2: fixing F1-F5 in run_16b.sh (own B08), e2e_report.py, serving_md.py; then SECURITY-CHECK update
+- [yolo2 19:42:51] B11 r2: F1-F5 code fixes done + tested (k6/eval_check/c3 share on fake data, gz readers, pytest report/gz_big/summarize/e2e_fake_nginx ok, new test_gz_readers.py); next: SECURITY-CHECK update
+- [yolo2 19:44:01] B11 round 2 done: SECURITY-CHECK.md updated
+- [yolo1 20:13:27] B11 r3: run_16b.sh K6 fail-closed check (ai/box/k6.py) before+after train, K8 raw counts/all rows (ai/box/k8.py), box gz_big removed, gz_big --apply refuses box; security/repo-root.gitignore + installer; tests ai/tests/test_box_guards.py 18 pass; next SECURITY-CHECK.md
+- [yolo1 20:14:51] B11 r3 done: SECURITY-CHECK.md rewritten (decisions 1-4 + done list PASS); files: ai/box/k6.py k8.py __init__.py, run_16b.sh, RUNBOOK-16b.md, ai/report/gz_big.py, security/*, ai/tests/test_box_guards.py
+- 20:19:01 r4 done: train_k6 gate + non-object reject, tests 35/35 box guards, 314 ai/tests, SECURITY-CHECK + RUNBOOK updated

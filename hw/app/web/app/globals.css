@@ -1,0 +1,85 @@
+/* Plain, clean UI. No framework: one small stylesheet for every page. */
+:root {
+  --fg: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --accent: #2563eb;
+  --ok: #15803d;
+  --warn: #b45309;
+  --alert: #b91c1c;
+  --invalid: #7c3aed;
+  --error: #374151;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+main { flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; padding: 16px 20px 24px; }
+
+.topbar { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-weight: 600; }
+.topbar nav { display: flex; gap: 12px; flex: 1; }
+.topbar .who { color: var(--muted); }
+.linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.narrow { max-width: 380px; margin: 40px auto; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field label, .check { font-weight: 500; }
+.check { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+input[type='text'], input[type='password'], input[type='date'], select, textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff;
+}
+textarea { width: 100%; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+button, .btn {
+  font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer; display: inline-block;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.secondary, .btn.secondary { background: #fff; color: var(--accent); }
+button.small { padding: 2px 8px; font-size: 12px; }
+.hint { color: var(--muted); font-size: 12px; }
+.error { color: var(--alert); min-height: 1.2em; white-space: pre-wrap; }
+.error:empty { display: none; }
+.notice { color: var(--ok); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+table.grid { width: 100%; border-collapse: collapse; background: var(--card); font-size: 13px; }
+table.grid th, table.grid td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.grid th { position: sticky; top: 0; background: #f3f4f6; font-weight: 600; z-index: 1; }
+table.grid td.mono, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+table.grid td.num { text-align: right; }
+.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.clip { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e5e7eb; }
+.st-OK { background: #dcfce7; color: var(--ok); }
+.st-WARN { background: #fef3c7; color: var(--warn); }
+.st-ALERT { background: #fee2e2; color: var(--alert); }
+.st-INVALID { background: #ede9fe; color: var(--invalid); }
+.st-ERROR { background: #e5e7eb; color: var(--error); }
+.st-QUEUED, .st-PROCESSING { background: #dbeafe; color: #1d4ed8; }
+.state-up { background: #dcfce7; color: var(--ok); }
+.state-down { background: #fee2e2; color: var(--alert); }
+tr.red td { background: #fef2f2; }
+.big { font-size: 32px; font-weight: 700; }
+
+.overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.4); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.dialog { background: #fff; border-radius: 10px; padding: 20px; width: 440px; max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+.dialog textarea { min-height: 90px; font-family: inherit; }
+
+footer.stamp {
+  position: sticky; bottom: 0; padding: 6px 20px; background: #111827; color: #e5e7eb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+}

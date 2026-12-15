@@ -1,0 +1,3 @@
+- [yolo2] B08 start: read docs/brief/t0_kit/reh.sh/setup_box.sh/B07; writing ai/box/run_16b.sh (steps setup recorder data train eval serve load failover teardown, markers ~/hw/run/steps) + ai/box/RUNBOOK-16b.md
+- [yolo2 19:32:49] B08 resumed 19:3x: fixed set -e bug (run_step || disabled -e), anchored pgrep, no pkill, hidden zip glob, load loop guard; bash -n ok; next RUNBOOK-16b.md
+- [yolo2 19:33:58] B08 done: RUNBOOK written, bash -n ok, dry run (--help/status/bad step) ok, set -e failure test ok

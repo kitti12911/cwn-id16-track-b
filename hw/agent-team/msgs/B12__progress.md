@@ -1,0 +1,4 @@
+- [yolo2 20:20:21] B12 start: 3430 held by id16a stack; running vitest/tsc meanwhile, waiting for port
+- [yolo2 20:22:22] vitest 310/310, tsc 0, pytest 314 passed/5 skipped (flock). conformance stage queued via flock /tmp/b12/locked.sh conf (logs /tmp/b12/*.log)
+- [yolo2 20:31:47] conformance PROBLEM=06 19/19 passed (3.6m), V17 G3 G4 G6; health 12 s; down -v done. e2e stage next (/tmp/b12/e2e.log)
+- [yolo2 20:49:17] B12 done: e2e 46/46 (TC-BUG-1 runner G3 G4 G6), conformance 19/19, vitest 310, pytest 314/5skip, health 12 s; id16b down -v; TEST.md written, no fixes needed

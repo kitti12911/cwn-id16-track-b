@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Billing (fake, for tests)</title>
+<style>body{font:15px system-ui;margin:0}header{display:flex;justify-content:space-between;padding:12px 20px;background:#1e293b;color:#fff}
+table{border-collapse:collapse;margin:20px;width:90%}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}.spacer{height:700px}</style></head>
+<body>
+<header><b>FAKE cloud</b><span>student@example.com</span></header>
+<div style="padding:10px 20px">Credit: $43.21 <span style="margin-left:2em">API key: 0123456789abcdef0123456789abcdef</span></div>
+<a href="billing.csv" download="billing.csv">Export CSV</a>
+<div class="spacer">older rows ...</div>
+<table id="rows"><tr><th>Description</th><th>Start</th><th>End</th><th>Amount</th></tr></table>
+<script>
+// rows render late, like a real SPA
+setTimeout(() => {
+  document.getElementById('rows').insertAdjacentHTML('beforeend',
+    '<tr><td>Instance 29384756 hw-16a-abc123 GPU 2x RTX 4090</td><td>2026-12-11 00:09</td><td>2026-12-11 04:40</td><td>$3.1520</td></tr>' +
+    '<tr><td>Instance 29384756 storage</td><td>2026-12-11 00:09</td><td>2026-12-11 04:40</td><td>$0.0810</td></tr>' +
+    '<tr><td>owner contact: late-user@example.org</td><td></td><td></td><td></td></tr>');
+}, 600);
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "hw-mock-ai",
+  "private": true,
+  "scripts": {
+    "start": "tsx server.ts"
+  },
+  "dependencies": {
+    "tsx": "4.19.2"
+  }
+}

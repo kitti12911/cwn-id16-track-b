@@ -1,0 +1,1 @@
+- [17:01:41] Copied base with requested exclusions; configured .env.example and wrote SKELETON.md; verified exclusions and defaults.

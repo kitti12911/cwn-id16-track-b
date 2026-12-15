@@ -1,0 +1,16 @@
+{
+  "name": "cwn-live-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "Live Training Dashboard + timelapse capture (runs on the Mac)",
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "capture": "node capture.mjs",
+    "test": "node test/smoke.mjs && node --test test/helpers.test.mjs",
+    "test:helpers": "node --test test/helpers.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

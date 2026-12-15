@@ -1,0 +1,19 @@
+{
+  "name": "hw-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright tests that mirror the teacher's V1–V17 (mock mode, web on 127.0.0.1:3430)",
+  "scripts": {
+    "fixtures": "tsx gen-fixtures.ts",
+    "test": "playwright test",
+    "test:v17": "playwright test -g V17",
+    "install-browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "^20.17.0",
+    "jpeg-js": "0.4.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3"
+  }
+}

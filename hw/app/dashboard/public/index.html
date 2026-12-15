@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live Training Dashboard</title>
+<meta name="viewport" content="width=1280, height=720">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #0d1117; color: #e6edf3;
+    font: 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+    border-bottom: 1px solid #30363d; background: #161b22; }
+  header .title { font-size: 16px; font-weight: 600; }
+  header .title small { font-weight: 400; color: #8b949e; margin-left: 8px; }
+  .corner { display: flex; align-items: center; gap: 14px; }
+  .corner .kv { color: #8b949e; }
+  .corner .kv b { color: #e6edf3; font-weight: 600; }
+  #clock { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: .5px; }
+  .pill { padding: 2px 10px; border-radius: 10px; font-weight: 700; text-transform: uppercase; background: #30363d; }
+  .pill.train { background: #1f6feb; } .pill.eval { background: #8957e5; } .pill.none { background: #da3633; }
+  .badge { background: #9e6a03; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin-left: 6px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; padding: 8px;
+    height: 672px; }
+  section { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 8px 10px; position: relative;
+    overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+  section h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8b949e; display: flex; justify-content: space-between; }
+  section h2 span.r { font-weight: 400; }
+  .warn { color: #ff7b72 !important; }
+  #vastbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #0d1117;
+    border-radius: 4px; }
+  #vast { max-width: 100%; max-height: 100%; object-fit: contain; display: none; }
+  #vastnone { color: #8b949e; }
+  .gpu { margin-bottom: 10px; }
+  .gpu .head { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .gpu .head b { font-size: 14px; }
+  .bar { height: 16px; background: #21262d; border-radius: 3px; position: relative; overflow: hidden; margin: 2px 0; }
+  .bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: #2ea043; }
+  .bar.mem > i { background: #388bfd; }
+  .bar > span { position: absolute; left: 6px; top: 0; font-size: 11px; line-height: 16px; color: #fff; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row .lbl { width: 36px; color: #8b949e; font-size: 11px; }
+  .row .bar { flex: 1; }
+  canvas { display: block; }
+  #lossinfo, #valinfo { font-size: 12px; color: #c9d1d9; white-space: nowrap; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: #8b949e; }
+  .legend i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  .ev { margin-bottom: 8px; }
+  .ev .head { display: flex; justify-content: space-between; }
+  .ev .head b { font-size: 13px; }
+  .ev .bar { height: 18px; }
+  .ev .bar > i { background: #8957e5; }
+  .ev .ups { font-size: 11px; color: #8b949e; }
+  .ev.idle { opacity: .45; }
+  .big { font-size: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Live Training Dashboard <small id="tag" class="mono">-</small><span id="demo" class="badge" hidden>DEMO</span></div>
+  <div class="corner">
+    <span class="kv">nonce <b id="nonce" class="mono">-</b></span>
+    <span class="kv">evidence <b id="sha" class="mono">-</b></span>
+    <span id="phase" class="pill none">-</span>
+    <span id="clock" class="mono">----</span>
+  </div>
+</header>
+<main>
+  <section id="p1">
+    <h2>1 · Vast.ai Instances <span class="r" id="vastage">-</span></h2>
+    <div id="vastbox"><img id="vast" alt="Vast.ai Instances"><span id="vastnone">no screenshot yet (capture.mjs)</span></div>
+  </section>
+  <section id="p2">
+    <h2>2 · nvidia-smi (both GPUs) <span class="r" id="statsage">-</span></h2>
+    <div id="gpus"></div>
+    <canvas id="utilchart" width="606" height="90"></canvas>
+    <div class="legend"><span><i style="background:#2ea043"></i>GPU 0 util %</span><span><i style="background:#f0883e"></i>GPU 1 util %</span><span>last 5 min</span></div>
+  </section>
+  <section id="p3">
+    <h2>3 · Training (train-log.csv · val-log.csv) <span class="r" id="rows">-</span></h2>
+    <canvas id="losschart" width="606" height="232"></canvas>
+    <div class="legend"><span><i style="background:#58a6ff"></i>train_loss</span><span><i style="background:#f0883e"></i>val_loss</span><span><i style="background:#3fb950"></i>val_metric (right axis)</span></div>
+    <div id="lossinfo" class="mono">-</div>
+    <div id="valinfo" class="mono">-</div>
+  </section>
+  <section id="p4">
+    <h2>4 · Eval progress <span class="r" id="evaltotal">-</span></h2>
+    <div id="evals"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# CWN Final Homework · GPU-mode NGINX · track {{TRACK}} · config {{CONFIG}} · {{TAG}}
+# Rendered by ai/serve/render_nginx.py. Upstreams are 127.0.0.1 only (brief). Do not edit by hand.
+{{USER_LINE}}
+worker_processes auto;
+worker_rlimit_nofile 65535;
+pid {{RUN}}/nginx.pid;
+error_log  {{OUT}}/nginx_error.log warn;
+
+events {
+    worker_connections 8192;
+}
+
+http {
+    log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|{{TAG}}';
+    access_log {{OUT}}/nginx_access.log hw;
+
+    client_body_temp_path {{RUN}}/client_body;
+    proxy_temp_path       {{RUN}}/proxy;
+    client_max_body_size    32m;
+    client_body_buffer_size 8m;
+    server_tokens off;
+    keepalive_timeout 75s;
+
+    map $http_authorization $hw_key_ok {
+        default 0;
+        include {{RUN}}/api_key.map;    # "Bearer <AI_API_KEY>" 1; · box only, never in results/
+    }
+
+    upstream hw_ai {
+        least_conn;
+{{SERVERS}}
+        keepalive 128;
+    }
+
+    server {
+        listen {{LISTEN}};
+
+        add_header X-Request-Id $request_id always;
+        add_header X-Upstream   $upstream_addr always;
+
+        location / {
+            if ($hw_key_ok = 0) {
+                return 401 '{"error":"missing or invalid API key"}';
+            }
+            proxy_pass http://hw_ai;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $host;
+            proxy_set_header X-Request-Id $request_id;
+{{PROXY}}
+        }
+    }
+}

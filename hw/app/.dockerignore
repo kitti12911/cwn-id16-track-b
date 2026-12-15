@@ -1,0 +1,10 @@
+# Used by the mock-ai build (context = app/).
+**/node_modules
+**/.next
+.env
+logs
+ai
+dashboard
+ref
+tests
+**/*.log

@@ -1,0 +1,183 @@
+{
+ "goal": "Build hw/app for problem 06 StormEye (track B, exam ID 16, tag hw-16b-r4hadj) of the CWN Final Homework: start from the proven shared base /workspace/plans/cwn-base/app (Next.js + PostgreSQL Outbox + Dispatcher on port 3430, mock-ai + NGINX mock mode, GPU-side Python kit, Live Training Dashboard, conformance tests) and make it exactly right for StormEye: model Qwen3-VL-2B + LoRA (HF hurricane-damage images, damaged/undamaged + Thai summary), serving vLLM OpenAI server with the LoRA on ports 8001 (GPU 0) / 8002 (GPU 1), SLO p95 ttft_ms <= 2000 ms, p5 speed >= 15 tokens/s, errors < 1 %, box 2x RTX 5090 (or 2x RTX 4090). Source of truth: the repo docs in /workspace/plans/repo-16b/hw/ and the problem file.",
+ "name": "id16b",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "Skeleton: copy shared base, set problem env",
+   "size": "S",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "SKELETON.md",
+   "done": "app/ has the base (no node_modules/.next/logs/caches); .env.example PROBLEM=06 STUDENT_TAG=hw-16b-r4hadj; SKELETON.md lists what was copied",
+   "detail": "Copy /workspace/plans/cwn-base/app/ into this folder with tar, excluding node_modules, .next, ./.env, logs/*.log, test-results, fixtures-out, .pytest_cache, __pycache__, .tmp. Keep ref/. Set .env.example: PROBLEM=06, STUDENT_TAG=hw-16b-r4hadj, AI_MODE=mock, BUG_MODE=0. Write SKELETON.md: source, excluded paths, file count, the env values. Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B02",
+   "title": "Adapter 06 rules audit + unit tests",
+   "size": "L",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "max_rounds": 3,
+   "output": "ADAPTER-06-CHECK.md",
+   "done": "web/problems/p06.ts and ai/problems/p06.py match every rule, boundary row and metric of the problem file and TEST-DATA; one unit test per boundary row; vitest + pytest green; the CHECK file lists rule -> line of the problem file -> test name. Reviewer: APPROVE when every rule, boundary row and metric of the problem file and TEST-DATA is right and tested and the suites are green; list edge cases the problem file and TEST-DATA do not name as 'later' notes, not blockers",
+   "timeout": 1500,
+   "detail": "Settled decisions (owner, after run 1): summary_len never exceeds the problem's 2000 maximum (test 2000 and 2001); web and Python trim the same explicit whitespace set (write it in the CHECK file, parity test); a JPEG that is not RGB/greyscale (e.g. CMYK) is converted the same way on both sides or rejected the same way on both sides - pick the simplest, one parity test. Audit the existing adapter against the problem file sections 5, 6, 9 and the repo TEST-DATA (after the D3 review). Fix real differences only, add missing boundary tests, run the unit tests (vitest in web/, pytest in ai/tests). Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B03",
+   "title": "BUG_MODE=1: exactly the 3 secret bugs",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "BUGMODE.md",
+   "done": "web/lib/rules/bugs.ts has exactly the 3 bugs of BUGS-SECRET (wrong only at the listed edge, neighbours still right); unit tests prove BUG_MODE=0 right and BUG_MODE=1 wrong at each edge",
+   "detail": "Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B04",
+   "title": "Test fixtures for every TEST-DATA file",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "tests/e2e/FIXTURES.md",
+   "done": "tests/e2e/gen-fixtures.ts makes every file named in TEST-DATA (mock filename contract of the adapter); FIXTURES.md lists file -> expected status -> TC id; generator runs green",
+   "detail": "Reuse tests/conformance/gen-fixtures.ts ideas. Fixtures go to tests/e2e/fixtures-out/ (not committed). Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B05",
+   "title": "Playwright e2e: minimum TCs (TEST-PLAN 4.1)",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B04"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "tests/e2e/min.spec.ts",
+   "timeout": 2400,
+   "done": "one Playwright test per TC id of TEST-PLAN 4.1, test title starts with the TC id, video on, each test <= 20 s of recorded time, expected values exactly as TEST-PLAN; npx playwright test --list shows them all",
+   "detail": "Use tests/e2e/playwright.config.ts (create it; video: 'on', baseURL http://127.0.0.1:3430, workers 1), X-Test-Key header for the test API, reset before each test. Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B06",
+   "title": "Playwright e2e: rule TCs (TEST-PLAN 4.2)",
+   "size": "L",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "tests/e2e/rules.spec.ts",
+   "timeout": 2400,
+   "done": "one Playwright test per TC id of TEST-PLAN 4.2 except TC-GPU-1 (G1-G12, LB, FO, BUG, UI, SYS), title starts with the TC id, video on, GIF window <= 20 s, TC-FO-1 and TC-BUG-1 as fixed after D3",
+   "detail": "Same config as tests/e2e/playwright.config.ts of B05 (if it is not there yet, create the same: video on, baseURL http://127.0.0.1:3430, workers 1). TC-FO-1 stops mock-ai-1 with docker compose of THIS app only. Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B07",
+   "title": "Decide training settings for the 60-min window",
+   "size": "S",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "debate",
+   "difficulty": 4,
+   "output": "decisions/train-settings.md",
+   "done": "one final setting with numbers + 3 reasons + the expected minutes, inside the 60-min train limit",
+   "detail": "Training settings for the Qwen3-VL-2B LoRA of StormEye on 2x RTX 5090 (32 GB) inside a train window of at most 50 minutes: train-set size to use, image resolution / max pixels, LoRA rank and target modules, learning rate, warmup_steps (transformers 5: no warmup_ratio), micro batch and grad accumulation, epochs (at least 1 full epoch must end so val-log is not empty), one GPU or both, and how to pick the checkpoint on validation only. Give one final setting with numbers. Read ai/train/ (train_yolo.py / train_lora.py) and the problem file section on training first. Box facts: image pytorch/pytorch 2.7.1 cuda12.8; check torch.cuda.device_count() == 2 before train; Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B08",
+   "title": "Box runbook script (recorder first, all phases)",
+   "size": "M",
+   "depends_on": [
+    "B07"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/box/RUNBOOK-16b.md",
+   "timeout": 1200,
+   "done": "ai/box/run_16b.sh runs setup -> recorder -> data -> train -> eval -> serve -> load -> failover -> teardown with ~/hw/PHASE, resumable per step, uses the settings of decisions/train-settings.md; RUNBOOK lists each step, minutes and the evidence file it makes; bash -n passes",
+   "detail": "Tag hw-16b-r4hadj, nonce r4hadjlh8xna (seed formula from the brief). recorder.py 1.0-rc1 from the teacher's t0_kit (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a): start it FIRST, stop it with kill <pid> (never -9), wait for 'exit on signal ... final_push=ok' in ~/recorder.log; restart with --instance-id if line 1 says instance_id=None. Hidden set: hidden_eval_p06_*.zip, commit only manifest.csv. train phase <= 60 min. Weights in ~/hw/results/train/weights/ before teardown. Track B: no HF_HUB_OFFLINE=1 while training, check nvidia-smi for a stuck VLLM::EngineCore. Track A: copy baseline.pt only after epoch 3 is saved; apt libgl1 libglib2.0-0 if cv2 fails. Reuse /workspace/plans/rehearsal/reh.sh and setup_box.sh ideas. Process matching in the script: anchor patterns so they can only hit the real process, e.g. pgrep -f '^VLLM::EngineCore' and pgrep -f '^[^ ]*python[^ ]* .*vllm' (an unanchored word also hits any process whose arguments mention it). Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B09",
+   "title": "Serving + load config check for this problem",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "SERVING-CHECK.md",
+   "done": "NGINX configs render with client_max_body_size 32m and proxy_next_upstream ... non_idempotent, no API key inside; loadgen levels + SLO match the problem file; failover buckets as the brief (in-flight at stop -> [30,40)); pytest of ai/tests green; SERVING-CHECK lists each check + result",
+   "detail": "Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B10",
+   "title": "App README: fresh clone runs with 3 commands",
+   "size": "S",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "README.md",
+   "done": "README.md: 3 commands from a fresh clone (no GPU, mock mode), ports, env vars, test commands (vitest, pytest, playwright), GPU mode pointer to ai/box/",
+   "detail": "Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B11",
+   "title": "Security + evidence rules review",
+   "size": "M",
+   "depends_on": [
+    "B08",
+    "B09"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "max_rounds": 3,
+   "output": "SECURITY-CHECK.md",
+   "timeout": 1500,
+   "done": "no secret or real key in any file to commit; .gitignore covers .env, weights, hidden inputs, fixtures-out, logs; nginx conf has no key; scrub of vast instance json; logs > 50 MB gzip step; every K1-K13 red flag of the brief mapped to the script step that avoids it",
+   "detail": "Settled decisions (owner, after run 1 review): (1) K6 checks fail closed: a missing or empty forbidden/test folder or split file is a FAIL, and the split check runs right before training, after the train script has written its split; (2) K8 shares compare raw counts (no rounding) and the denominator is ALL requests, including those with no upstream; (3) logs > 50 MB are gzipped ONLY on the Mac copy after teardown (ai/report/gz_big.py, HELPERS step 11), never on the box, so the box script must not gzip or move raw logs; (4) the repo-root .gitignore lives outside app/: ship app/security/repo-root.gitignore (must cover .env, weights/*.pt/*.safetensors, hidden set, fixtures-out, logs) + its installer; the owner installs it, this is not a blocker. Reviewer: APPROVE when these 4 and the done list hold. Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  },
+  {
+   "id": "B12",
+   "title": "Integrate + test: compose up, all suites green",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "TEST.md",
+   "exclusive": true,
+   "timeout": 3000,
+   "done": "docker compose up healthy on 3430; vitest + pytest + conformance + tests/e2e green (or each failure explained with cause); TEST.md has real numbers copied from the output",
+   "detail": "Use COMPOSE_PROJECT_NAME=id16b. The other repo's team may also need port 3430: before up, wait until http://127.0.0.1:3430 does not answer (check every 30 s, up to 30 min); at the end run docker compose down -v for YOUR project only. Never stop containers you did not start. Fix other blocks' files when a test shows a real bug, and say what you fixed. Read first: /workspace/plans/repo-16b/hw/docs/DESIGN.md, /workspace/plans/repo-16b/hw/docs/REQUIREMENTS.md, /workspace/plans/repo-16b/hw/docs/TEST-DATA.md, /workspace/plans/repo-16b/hw/docs/BUGS-SECRET.md, /workspace/plans/repo-16b/hw/test/TEST-PLAN.md, the problem file /workspace/plans/cwn-base/app/ref/problems/06_stormeye.md and the brief /workspace/plans/cwn-base/app/ref/brief.md (teacher README, 15 Dec version) and the T0 kit notes /workspace/plans/cwn-base/app/ref/t0_kit/README.md (15 Dec rule changes, recorder.py). Never edit files outside app/ and never print secrets. SHARED CONTAINER RULES (the other track's team works in parallel in this same container): every docker compose command uses COMPOSE_PROJECT_NAME=id16b (never the default 'app'). Anything that binds a port (docker compose up, Playwright, the full pytest suite) runs inside `flock /workspace/plans/.ports.lock <your command or script>` and must end with `docker compose -p id16b down -v` inside the same lock; keep each locked step short. Never run kill, pkill, killall or pgrep -f in this container except kill <pid> of a process you started yourself; never run the box script's stop/teardown/GPU parts here (bash -n and dry-run only)."
+  }
+ ]
+}

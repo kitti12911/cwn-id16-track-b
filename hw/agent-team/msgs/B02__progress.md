@@ -1,0 +1,7 @@
+- [17:02:39] B02 start: read docs + p06.ts/p06.py + tests; adapter looks complete, running vitest/pytest baseline
+- [17:06:22] B02: p06.ts boundaryCases +p65/p66/p0 + TC ids in notes; new web/tests/unit/p06.test.ts (29 tests) green; next: pytest file + CHECK md
+- [17:09:59] B02 DONE: ADAPTER-06-CHECK.md written; vitest 292 pass, pytest 246 pass/5 skip
+- [17:15:00] round 1 review fixed: summary_len capped at 2000 (SUMMARY_LEN_MAX) in p06.ts/p06.py; one explicit trim set (= JS trim) both sides; tests V/P/CASES added; vitest 308, pytest 274 (5 skip); CHECK updated
+- [19:30:55] round 2: CMYK parity -> reject non-L/RGB JPEG both sides (pixels.ts SOF comps 1|3 only, p06.py JPEG mode L/RGB only)
+- [19:34:02] round 2 DONE: CMYK JPEG rejected both sides (pixels.ts no jpeg-js fallback; p06.py JPEG mode L/RGB only); tests V/P/X cmyk; vitest 309, pytest 275 (5 skip); CHECK updated
+- 19:39:45 round 3 done: whitespace list in CHECK + test_trim_set_is_the_documented_25_code_points; p64 tests; vitest 310, pytest 277/5 skipped

@@ -1,0 +1,2 @@
+- [yolo1 19:42:05] B05: read docs + B06 config/spec; writing tests/e2e/min.spec.ts (19 TCs of 4.1), reusing B06 playwright.config.ts (same settings)
+- [yolo1 19:45:30] B05 done: tests/e2e/min.spec.ts = 19 tests (TEST-PLAN 4.1), run vs mock stack under ports lock: 19 passed, ~4 s each, 19 webm videos; stack down -v

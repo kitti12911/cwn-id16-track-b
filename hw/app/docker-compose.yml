@@ -1,0 +1,73 @@
+# CWN Final Homework · mock mode. Services: web · db · nginx · mock-ai-0 · mock-ai-1 (exact names, no others).
+# Only web is published (3430). nginx listens on 8080 inside the compose network.
+services:
+  web:
+    build:
+      context: ./web
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    env_file: .env
+    environment:
+      PORT: "3430"
+      HOSTNAME: 0.0.0.0
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+    ports:
+      - "3430:3430"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3430/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hw
+      POSTGRES_PASSWORD: hw
+      POSTGRES_DB: hw
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hw -d hw"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+    env_file: .env
+    volumes:
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  # Build context is app/ (not mock-ai/) because mock-ai imports ../web/problems at build time.
+  # MOCK_INDEX picks the port from the adapter's track: 0 -> 8101 (A) / 8001 (B), 1 -> 8201 (A) / 8002 (B).
+  mock-ai-0:
+    build:
+      context: .
+      dockerfile: mock-ai/Dockerfile
+    env_file: .env
+    environment:
+      MOCK_INDEX: "0"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: .
+      dockerfile: mock-ai/Dockerfile
+    env_file: .env
+    environment:
+      MOCK_INDEX: "1"
+    restart: unless-stopped
+
+volumes:
+  dbdata:

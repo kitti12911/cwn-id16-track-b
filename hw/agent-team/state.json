@@ -1,0 +1,226 @@
+{
+ "run_id": "id16b-20261215-170049",
+ "goal": "Build hw/app for problem 06 StormEye (track B, exam ID 16, tag hw-16b-r4hadj) of the CWN Final Homework: start from the proven shared base /workspace/plans/cwn-base/app (Next.js + PostgreSQL Outbox + Dispatcher on port 3430, mock-ai + NGINX mock mode, GPU-side Python kit, Live Training Dashboard, conformance tests) and make it exactly right for StormEye: model Qwen3-VL-2B + LoRA (HF hurricane-damage images, damaged/undamaged + Thai summary), serving vLLM OpenAI server with the LoRA on ports 8001 (GPU 0) / 8002 (GPU 1), SLO p95 ttft_ms <= 2000 ms, p5 speed >= 15 tokens/s, errors < 1 %, box 2x RTX 5090 (or 2x RTX 4090). Source of truth: the repo docs in /workspace/plans/repo-16b/hw/ and the problem file.",
+ "started": "2026-12-15T17:00:50+07:00",
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T17:01:00+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T17:01:44+07:00",
+   "seconds": 44.5,
+   "input_tokens": 107879,
+   "output_tokens": 1631,
+   "models": [
+    "gpt-6.1-terra/medium"
+   ],
+   "rounds": null
+  },
+  "B02": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo1",
+   "started": "2026-12-15T19:30:25+07:00",
+   "accounts": {
+    "do": "yolo1",
+    "review": "cyolo1"
+   },
+   "ended": "2026-12-15T19:41:14+07:00",
+   "seconds": 649.1,
+   "input_tokens": 2402175,
+   "output_tokens": 18772,
+   "models": [
+    "claude-opus-5-5/high",
+    "gpt-6.1-terra/xhigh"
+   ],
+   "rounds": 2
+  },
+  "B03": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo1",
+   "started": "2026-12-15T17:01:44+07:00",
+   "accounts": {
+    "do": "yolo1"
+   },
+   "ended": "2026-12-15T17:03:53+07:00",
+   "seconds": 128.5,
+   "input_tokens": 717784,
+   "output_tokens": 8890,
+   "models": [
+    "claude-opus-5-5/high"
+   ],
+   "rounds": null
+  },
+  "B04": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T17:01:44+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T17:04:06+07:00",
+   "seconds": 141.3,
+   "input_tokens": 308202,
+   "output_tokens": 3972,
+   "models": [
+    "gpt-6.1-terra/high"
+   ],
+   "rounds": null
+  },
+  "B05": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo1",
+   "started": "2026-12-15T19:41:14+07:00",
+   "accounts": {
+    "do": "yolo1"
+   },
+   "ended": "2026-12-15T19:45:34+07:00",
+   "seconds": 259.2,
+   "input_tokens": 1416285,
+   "output_tokens": 12814,
+   "models": [
+    "claude-opus-5-5/high"
+   ],
+   "rounds": null
+  },
+  "B06": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo2",
+   "started": "2026-12-15T17:04:06+07:00",
+   "accounts": {
+    "do": "yolo2"
+   },
+   "ended": "2026-12-15T17:13:29+07:00",
+   "seconds": 563.3,
+   "input_tokens": 5733478,
+   "output_tokens": 63183,
+   "models": [
+    "claude-opus-5-5/high"
+   ],
+   "rounds": null
+  },
+  "B07": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T17:01:44+07:00",
+   "accounts": {
+    "answer2": "cyolo1",
+    "answer1": "yolo2",
+    "judge": "yolo2"
+   },
+   "ended": "2026-12-15T17:03:51+07:00",
+   "seconds": 126.8,
+   "input_tokens": 1137749,
+   "output_tokens": 16061,
+   "models": [
+    "claude-opus-5-5/high",
+    "gpt-6.1-terra/xhigh"
+   ],
+   "rounds": null
+  },
+  "B08": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo2",
+   "started": "2026-12-15T19:30:25+07:00",
+   "accounts": {
+    "do": "yolo2"
+   },
+   "ended": "2026-12-15T19:34:00+07:00",
+   "seconds": 214.7,
+   "input_tokens": 1698770,
+   "output_tokens": 22797,
+   "models": [
+    "claude-opus-5-5/high"
+   ],
+   "rounds": null
+  },
+  "B09": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T17:01:44+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T17:05:22+07:00",
+   "seconds": 217.5,
+   "input_tokens": 2070219,
+   "output_tokens": 5252,
+   "models": [
+    "gpt-6.1-terra/high"
+   ],
+   "rounds": null
+  },
+  "B10": {
+   "status": "ok",
+   "error": null,
+   "planned": "cyolo1",
+   "started": "2026-12-15T17:01:44+07:00",
+   "accounts": {
+    "do": "cyolo1"
+   },
+   "ended": "2026-12-15T17:02:31+07:00",
+   "seconds": 46.9,
+   "input_tokens": 195330,
+   "output_tokens": 1559,
+   "models": [
+    "gpt-6.1-terra/medium"
+   ],
+   "rounds": null
+  },
+  "B11": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo1",
+   "started": "2026-12-15T20:07:41+07:00",
+   "accounts": {
+    "do": "yolo1",
+    "review": "cyolo1"
+   },
+   "ended": "2026-12-15T20:20:03+07:00",
+   "seconds": 742.1,
+   "input_tokens": 6835788,
+   "output_tokens": 67201,
+   "models": [
+    "claude-opus-5-5/high",
+    "gpt-6.1-terra/xhigh"
+   ],
+   "rounds": 2
+  },
+  "B12": {
+   "status": "ok",
+   "error": null,
+   "planned": "yolo2",
+   "started": "2026-12-15T20:20:03+07:00",
+   "accounts": {
+    "do": "yolo2"
+   },
+   "ended": "2026-12-15T20:51:59+07:00",
+   "seconds": 1916.1,
+   "input_tokens": 104752,
+   "output_tokens": 106,
+   "models": [
+    "claude-opus-5-5/high"
+   ],
+   "rounds": null
+  }
+ },
+ "switches": [],
+ "workers": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ],
+ "stopped": {},
+ "finished": "2026-12-15T20:51:59+07:00"
+}

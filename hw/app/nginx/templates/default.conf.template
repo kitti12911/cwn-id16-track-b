@@ -1,0 +1,77 @@
+# CWN Final Homework · NGINX mock mode (SPEC section 4) · rendered by the official image's envsubst at start:
+# STUDENT_TAG (log tag) and AI_API_KEY (Bearer check) come from .env. Lives in the http{} block.
+#
+# The track is chosen by the request path, so the same file serves every PROBLEM:
+#   track A  POST /v1/detect            -> mock-ai-0:8101 · mock-ai-1:8201 (GPU 0 / GPU 1 groups 81xx / 82xx)
+#   track B  POST /v1/chat/completions  -> mock-ai-0:8001 · mock-ai-1:8002 (GPU 0 / GPU 1 = 8001 / 8002)
+# The mock only listens on its own track's port, so the other group is never used.
+# 5xx from the mock (poison / fail2) is passed through: the Dispatcher retries (G5), NGINX does not.
+
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|${STUDENT_TAG}';
+
+map $http_authorization $hw_key_ok {
+    default                   0;
+    "Bearer ${AI_API_KEY}"    1;
+}
+
+upstream hw_track_a {
+    zone hw_track_a 64k;    # one least_conn / failover state for all workers
+    least_conn;
+    server mock-ai-0:8101 max_fails=1 fail_timeout=10s;
+    server mock-ai-1:8201 max_fails=1 fail_timeout=10s;
+    keepalive 32;
+}
+
+upstream hw_track_b {
+    zone hw_track_b 64k;
+    least_conn;
+    server mock-ai-0:8001 max_fails=1 fail_timeout=30s;
+    server mock-ai-1:8002 max_fails=1 fail_timeout=30s;
+    keepalive 32;
+}
+
+server {
+    listen 8080 default_server;
+    server_name _;
+    server_tokens off;
+
+    access_log /var/log/hw/nginx_access.log hw;
+    error_log  /var/log/hw/nginx_error.log warn;
+
+    client_max_body_size    32m;
+    client_body_buffer_size 8m;
+
+    add_header X-Request-Id $request_id always;
+    add_header X-Upstream   $upstream_addr always;
+
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_connect_timeout 5s;
+    proxy_send_timeout    120s;
+    proxy_read_timeout    120s;
+
+    if ($hw_key_ok = 0) {
+        return 401 '{"error":"missing or invalid API key"}\n';
+    }
+
+    # track A (FastAPI micro-batching on GPU)
+    location = /v1/detect {
+        proxy_pass http://hw_track_a;
+        proxy_next_upstream error timeout http_502 http_503 non_idempotent;
+        proxy_next_upstream_tries 2;
+    }
+
+    # track B (vLLM, OpenAI format; stream needs no buffering)
+    location /v1/ {
+        proxy_pass http://hw_track_b;
+        proxy_buffering off;
+        proxy_request_buffering on;
+        proxy_next_upstream error timeout non_idempotent;
+    }
+
+    location / {
+        return 404 '{"error":"no route"}\n';
+    }
+}
