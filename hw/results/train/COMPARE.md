@@ -28,19 +28,17 @@
 
 ## 3. รายการของชุดวัดผลลับที่โมเดลที่เทรนตอบผิด (M4b · ไม่เกิน 10 รายการ อย่างน้อย 3)
 
-<!-- NOTE: causes below are the picker's first guess. Look at every image on the contact sheet, fix the cause column, swap ids that look right for reserves in m4b.json, then delete this note. -->
+เลือกจาก `results/quality/predictions.jsonl` โดยดูภาพทีละรายการด้วยตา (contact sheet ของ 20 รายการที่น่าสงสัย) · เลือกเฉพาะภาพที่เห็นความเสียหายชัด แต่โมเดลที่เทรนตอบ `undamaged` · จัดกลุ่มตามสาเหตุ:
 
-เลือกจาก `results/quality/predictions.jsonl` โดยดูภาพทีละรายการ · จัดกลุ่มตามสาเหตุ:
-
-| # | `id` | กลุ่มสาเหตุ | โมเดลที่เทรนตอบ | Baseline ตอบ | สัญญาณที่พบ |
+| # | `id` | กลุ่มสาเหตุ | โมเดลที่เทรนตอบ | Baseline ตอบ | สัญญาณที่พบ (ดูจากภาพ) |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `be1da766` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=38` | `label=damaged p_pct=99` | conf60-79, baseline differs |
-| 2 | `1e9e2070` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=35` | `label=damaged p_pct=94` | conf60-79, baseline differs |
-| 3 | `3e0c5cf5` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=35` | `label=damaged p_pct=90` | conf60-79, baseline differs |
-| 4 | `fce24c00` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=33` | `label=damaged p_pct=81` | conf60-79, baseline differs |
-| 5 | `83a0c814` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=25` | `label=damaged p_pct=89` | conf60-79, baseline differs |
+| 1 | `be1da766` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=38` | `label=damaged p_pct=99` | อาคารพังเหลือกองเศษไม้และหลังคา |
+| 2 | `fce24c00` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=33` | `label=damaged p_pct=81` | หลังคาฉีกขาด มีเศษวัสดุกระจายรอบอาคาร |
+| 3 | `3e0c5cf5` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=35` | `label=damaged p_pct=90` | หลังคาเสียรูป มีเศษซากบนหลังคา |
+| 4 | `d19d34b5` | 1. ความมั่นใจต่ำ ภาพกำกวม | `label=undamaged p_pct=21` | `label=damaged p_pct=98` | ซากโครงสร้างสีขาว-ฟ้ากระจายในหญ้า ไม่เห็นหลังคาเต็มหลัง |
+| 5 | `24e3cb1c` | 2. มั่นใจสูงแต่ผิด (ภาพมุมกว้าง อาคารแบน) | `label=undamaged p_pct=4` | `label=damaged p_pct=96` | อาคารถูกพัดราบ เหลือแต่ฐานและเศษซากเป็นแนว |
 
-สรุปกลุ่มสาเหตุ: กลุ่ม 1 = 5 รายการ
+สรุปกลุ่มสาเหตุ: กลุ่ม 1 = 4 รายการ (`p_pct` 21–38: โมเดลเห็นสัญญาณเสียหายแต่ไม่ถึง 50) · กลุ่ม 2 = 1 รายการ (ภาพที่อาคารหายไปทั้งหลัง โมเดลมองเป็นพื้นดินว่าง)
 
 ## 4. Overfitting (M4c) · อ้างตัวเลขจาก `train-log.csv` และ `val-log.csv`
 
